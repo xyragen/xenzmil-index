@@ -32,22 +32,31 @@ local function realpath(path)
     return resolved:gsub("[\r\n]+$", "")
 end
 
-local function packageSchema(packagePatchRoot)
+local function packageModules(packagePatchRoot)
     local root = realpath(packagePatchRoot)
     package.path = root .. "/src/?.lua;" .. root .. "/src/?/init.lua;" .. package.path
-    local ok, schema = pcall(require, "config.schema")
-    if not ok then error("cannot load packagepatch schema from " .. root, 0) end
-    return schema
+    local schemaOk, schema = pcall(require, "config.schema")
+    local yamlOk, yaml = pcall(require, "config.yaml")
+    if not schemaOk or not yamlOk then
+        error("cannot load packagepatch YAML modules from " .. root, 0)
+    end
+    return schema, yaml
 end
 
 local function packageFiles(root)
     local output = capture("find " .. quoteShell(root) ..
-                               " -type f -name pkg_config.yml -print0 2>/dev/null",
+                               " -type f \\( -name pkg_config.yml -o -name dependencies.yml \\) -print0 2>/dev/null",
                            "package scan")
-    local files = {}
-    for path in output:gmatch("([^%z]+)%z") do files[#files + 1] = path end
-    table.sort(files)
-    return files
+    local configs, dependencyFiles = {}, {}
+    for path in output:gmatch("([^%z]+)%z") do
+        if path:match("/pkg_config%.yml$") then
+            configs[#configs + 1] = path
+        else
+            dependencyFiles[path] = true
+        end
+    end
+    table.sort(configs)
+    return configs, dependencyFiles
 end
 
 local function relativePath(root, path)
@@ -56,10 +65,54 @@ local function relativePath(root, path)
     return path:sub(#prefix + 1)
 end
 
-local function scan(root, schema)
+local function validPackageId(value)
+    if type(value) ~= "string" then return false end
+    local category, name = value:match("^([^/]+)/([^/]+)$")
+    if not category or not category:match("^[A-Za-z0-9][A-Za-z0-9._+%-]*$") then return false end
+    return name:match("^[A-Za-z0-9][A-Za-z0-9._+%-]*$") ~= nil
+end
+
+local function readDependencies(path, yaml, packageId)
+    local file = io.open(path, "rb")
+    if not file then return {}, {} end
+    local contents = file:read("*a")
+    local closed = file:close()
+    if not closed then error("cannot read dependency metadata " .. path, 0) end
+    local ok, document = pcall(yaml.parse, contents)
+    if not ok or not yaml.isMapping(document) then
+        error("invalid dependency metadata " .. path .. ": " .. tostring(document), 0)
+    end
+
+    local allowed = {build_dependencies = true, runtime_dependencies = true}
+    for key in pairs(document) do
+        if not allowed[key] then error("unknown dependency metadata key " .. tostring(key), 0) end
+    end
+    local function parseList(key)
+        local list = document[key]
+        if list == nil then return {} end
+        if not yaml.isSequence(list) then error(path .. ": " .. key .. " must be a sequence", 0) end
+        local result, seen = {}, {}
+        for _, dependency in ipairs(list) do
+            if not validPackageId(dependency) then
+                error(path .. ": invalid package identifier in " .. key, 0)
+            end
+            if dependency == packageId then error(path .. ": package depends on itself", 0) end
+            if seen[dependency] then error(path .. ": duplicate dependency " .. dependency, 0) end
+            seen[dependency] = true
+            result[#result + 1] = dependency
+        end
+        table.sort(result)
+        return result
+    end
+    return parseList("build_dependencies"), parseList("runtime_dependencies")
+end
+
+local function scan(root, schema, yaml)
     local entries = {}
     local seen = {}
-    for _, configPath in ipairs(packageFiles(root)) do
+    local configs, dependencyFiles = packageFiles(root)
+    local usedDependencyFiles = {}
+    for _, configPath in ipairs(configs) do
         local relative = relativePath(root, configPath)
         local category, directoryName = relative:match("^([^/]+)/([^/]+)/pkg_config%.yml$")
         if not category then
@@ -74,13 +127,23 @@ local function scan(root, schema)
         local id = category .. "/" .. config.name
         if seen[id] then error("duplicate package " .. id, 0) end
         seen[id] = true
+        local dependencyPath = configPath:gsub("/pkg_config%.yml$", "/dependencies.yml")
+        usedDependencyFiles[dependencyPath] = true
+        local buildDependencies, runtimeDependencies = readDependencies(dependencyPath, yaml, id)
         entries[#entries + 1] = {
             category = category,
             name = config.name,
             version = config.version,
             description = config.description,
-            upstream_commit = config.upstream.commit
+            upstream_commit = config.upstream.commit,
+            build_dependencies = buildDependencies,
+            runtime_dependencies = runtimeDependencies
         }
+    end
+    for path in pairs(dependencyFiles) do
+        if not usedDependencyFiles[path] then
+            error("dependency metadata has no matching pkg_config.yml: " .. relativePath(root, path), 0)
+        end
     end
     table.sort(entries, function(left, right)
         if left.category == right.category then return left.name < right.name end
@@ -103,7 +166,7 @@ local function quoteYaml(value)
 end
 
 local function render(entries)
-    local lines = {"schema: 1", "packages:"}
+    local lines = {"schema: 2", "packages:"}
     if #entries == 0 then
         lines[2] = "packages: []"
     else
@@ -113,6 +176,13 @@ local function render(entries)
             lines[#lines + 1] = "    version: " .. quoteYaml(entry.version)
             lines[#lines + 1] = "    description: " .. quoteYaml(entry.description)
             lines[#lines + 1] = "    upstream_commit: " .. quoteYaml(entry.upstream_commit)
+            local function renderList(values)
+                local quoted = {}
+                for _, value in ipairs(values) do quoted[#quoted + 1] = quoteYaml(value) end
+                return "[" .. table.concat(quoted, ", ") .. "]"
+            end
+            lines[#lines + 1] = "    build_dependencies: " .. renderList(entry.build_dependencies)
+            lines[#lines + 1] = "    runtime_dependencies: " .. renderList(entry.runtime_dependencies)
         end
     end
     return table.concat(lines, "\n") .. "\n"
@@ -137,8 +207,8 @@ end
 
 function M.build(packageRoot, outputPath, packagePatchRoot)
     local root = realpath(packageRoot)
-    local schema = packageSchema(packagePatchRoot)
-    local entries = scan(root, schema)
+    local schema, yaml = packageModules(packagePatchRoot)
+    local entries = scan(root, schema, yaml)
     local contents = render(entries)
     writeAtomic(outputPath, contents)
     return #entries, contents
@@ -146,7 +216,8 @@ end
 
 function M.scan(packageRoot, packagePatchRoot)
     local root = realpath(packageRoot)
-    return scan(root, packageSchema(packagePatchRoot))
+    local schema, yaml = packageModules(packagePatchRoot)
+    return scan(root, schema, yaml)
 end
 
 function M.render(entries)

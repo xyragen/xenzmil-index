@@ -64,6 +64,9 @@ local ok, err = pcall(function()
           packageConfig("zeta", "2.0", "quote: \" and newline\nnext", commitZ))
     write(temporaryRoot .. "/sys-apps/alpha/pkg_config.yml",
           packageConfig("alpha", "1.0", "alpha package", commitA))
+    write(temporaryRoot .. "/drivers/zeta/dependencies.yml",
+          "build_dependencies: [sys-devel/meson, sys-devel/ninja]\n" ..
+          "runtime_dependencies: [sys-libs/glibc]\n")
 
     local entries = indexer.scan(temporaryRoot, packagePatchRoot)
     assert(#entries == 2, "package count mismatch")
@@ -72,8 +75,10 @@ local ok, err = pcall(function()
     local output = indexer.render(entries)
     local parsed = yaml.parse(output)
     assert(yaml.isMapping(parsed), "index output is not a YAML mapping")
-    assert(parsed.schema == 1 and #parsed.packages == 2, "index output fields mismatch")
+    assert(parsed.schema == 2 and #parsed.packages == 2, "index output fields mismatch")
     assert(parsed.packages[1].description == "quote: \" and newline\nnext", "description escaping failed")
+    assert(parsed.packages[1].build_dependencies[1] == "sys-devel/meson", "build dependency parse failed")
+    assert(parsed.packages[1].runtime_dependencies[1] == "sys-libs/glibc", "runtime dependency parse failed")
     assert(output == indexer.render(entries), "index output is not deterministic")
     local outputPath = temporaryRoot .. "/index.yml"
     local count, written = indexer.build(temporaryRoot, outputPath, packagePatchRoot)

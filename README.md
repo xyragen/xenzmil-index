@@ -1,25 +1,33 @@
 # Xenzmil package index
 
-`index.yml` is the deterministic metadata catalog consumed by `xenz sync` and
-package search. It uses YAML because package maintainers already use YAML and
-can inspect or edit this index with common tools.
+`index.yml` is the deterministic metadata catalog consumed by `xenz sync`,
+package search, and dependency resolution. It uses YAML because package
+maintainers already use YAML and can inspect or edit this index with common
+tools.
 
 ```yaml
-schema: 1
+schema: 2
 packages:
   - category: "sys-apps"
     name: "example"
     version: "1.0.0"
     description: "Example package"
     upstream_commit: "0123456789abcdef0123456789abcdef01234567"
+    build_dependencies: ["sys-devel/meson", "sys-devel/ninja"]
+    runtime_dependencies: ["sys-libs/glibc"]
 ```
 
 Every value in a package entry is a string. Entries are sorted by category and
 name. The indexer derives category from the first package directory and reads
 the package name, version, description, and pinned upstream commit from its
-locked `pkg_config.yml`. Invalid manifests, directory/name mismatches, and
+locked `pkg_config.yml`. Optional `dependencies.yml` files beside package
+recipes declare `build_dependencies` and `runtime_dependencies` as
+`category/name` identifiers. Dependency lists are sorted during generation.
+Invalid manifests, directory/name mismatches, orphan dependency files, and
 duplicate package identifiers stop the update without replacing the previous
-index.
+index. Dependency identifiers may refer to packages supplied by another
+repository, so the indexer does not require every dependency to be present in
+the local package checkout.
 
 ## Generate the index
 
