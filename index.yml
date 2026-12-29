@@ -609,6 +609,13 @@ packages:
     upstream_commit: "87b69755cfd30f028f8f8822a7f1ea88036f7d88"
     build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc"]
     runtime_dependencies: []
+  - category: "sys-kernel"
+    name: "wireless-regdb"
+    version: "2026-09-03"
+    description: "Wireless regulatory database for Linux cfg80211"
+    upstream_commit: "389b9b702cf9018e9a9078ccc4fa8eaae2e054e3"
+    build_dependencies: ["sys-apps/coreutils", "sys-apps/gzip", "sys-devel/make"]
+    runtime_dependencies: []
   - category: "sys-libs"
     name: "acl"
     version: "2.4.0"
