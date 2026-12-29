@@ -22,6 +22,13 @@ packages:
     build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-devel/texinfo", "sys-libs/glibc", "sys-libs/ncurses", "sys-libs/readline"]
     runtime_dependencies: ["sys-libs/glibc", "sys-libs/ncurses", "sys-libs/readline"]
   - category: "sys-apps"
+    name: "ca-certificates"
+    version: "20260816"
+    description: "Mozilla CA certificate trust store"
+    upstream_commit: "5bee010adca85eb867534f6445735ad5cc0dc6f3"
+    build_dependencies: ["dev-lang/python", "sys-libs/openssl"]
+    runtime_dependencies: ["sys-libs/openssl"]
+  - category: "sys-apps"
     name: "coreutils"
     version: "9.13"
     description: "GNU core userland utilities"
@@ -308,6 +315,13 @@ packages:
     upstream_commit: "3fa5d8f7081ab2e38c5590ef852e0732a858bc3f"
     build_dependencies: ["dev-lang/perl", "sys-apps/bash", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-libs/glibc"]
     runtime_dependencies: ["dev-lang/perl", "sys-libs/glibc"]
+  - category: "sys-kernel"
+    name: "linux"
+    version: "7.4"
+    description: "Linux kernel for x86-64"
+    upstream_commit: "87b69755cfd30f028f8f8822a7f1ea88036f7d88"
+    build_dependencies: ["sys-apps/bash", "sys-devel/binutils", "sys-devel/bison", "sys-devel/flex", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc"]
+    runtime_dependencies: []
   - category: "sys-kernel"
     name: "linux-headers"
     version: "7.4"
