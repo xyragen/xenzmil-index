@@ -14,6 +14,13 @@ packages:
     upstream_commit: "28de0e370c679378fe11ef1de8aecc6df1329e99"
     build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/bzip2", "sys-libs/glibc", "sys-libs/libffi", "sys-libs/libuuid", "sys-libs/openssl", "sys-libs/readline", "sys-libs/sqlite", "sys-libs/xz", "sys-libs/zlib"]
     runtime_dependencies: ["sys-libs/bzip2", "sys-libs/glibc", "sys-libs/libffi", "sys-libs/libuuid", "sys-libs/openssl", "sys-libs/readline", "sys-libs/sqlite", "sys-libs/xz", "sys-libs/zlib"]
+  - category: "net-misc"
+    name: "curl"
+    version: "8.24.0"
+    description: "Command line tool and library for transferring data with URLs"
+    upstream_commit: "e84766b621302deca6061aa5687a24e73bfaabbe"
+    build_dependencies: ["sys-devel/cmake", "sys-devel/gcc", "sys-libs/openssl", "sys-libs/zlib"]
+    runtime_dependencies: ["sys-libs/openssl", "sys-libs/zlib"]
   - category: "sys-apps"
     name: "bash"
     version: "5.3"
