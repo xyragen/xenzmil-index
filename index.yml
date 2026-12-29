@@ -155,6 +155,13 @@ packages:
     build_dependencies: ["dev-lang/perl", "sys-apps/bash", "sys-devel/autoconf", "sys-devel/gcc", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/texinfo", "sys-libs/glibc"]
     runtime_dependencies: ["dev-lang/perl", "sys-devel/autoconf", "sys-libs/glibc"]
   - category: "sys-devel"
+    name: "bison"
+    version: "3.8.2"
+    description: "GNU parser generator"
+    upstream_commit: "9beba1919cad5dd08b0cac277c27896808719e4b"
+    build_dependencies: ["dev-lang/perl", "sys-apps/bash", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/texinfo", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-devel/m4", "sys-libs/glibc"]
+  - category: "sys-devel"
     name: "flex"
     version: "2.7.9"
     description: "fast lexical analyzer generator"
