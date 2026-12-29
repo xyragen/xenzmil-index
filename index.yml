@@ -22,6 +22,13 @@ packages:
     build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja"]
     runtime_dependencies: []
   - category: "dev-libs"
+    name: "libinput"
+    version: "1.33.1"
+    description: "Input device handling library for Wayland compositors and X11"
+    upstream_commit: "74f1325624e7437df548821a3754b58c5e9d243d"
+    build_dependencies: ["dev-libs/libevdev", "sys-apps/eudev", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf"]
+    runtime_dependencies: ["dev-libs/libevdev", "sys-apps/eudev"]
+  - category: "dev-libs"
     name: "libnl"
     version: "3.12.0"
     description: "Netlink protocol library suite"
