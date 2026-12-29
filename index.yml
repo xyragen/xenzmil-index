@@ -61,8 +61,15 @@ packages:
     version: "1.50"
     description: "Wayland protocol extensions"
     upstream_commit: "3eab2dccf4bfdd85c16d312a6c8c8fbc2a6e73a8"
-    build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja"]
+    build_dependencies: ["gui-libs/wayland", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja"]
     runtime_dependencies: []
+  - category: "gui-libs"
+    name: "wlroots"
+    version: "0.20.3"
+    description: "Modular Wayland compositor library"
+    upstream_commit: "4748d7d6088bf598e8f0858f128b9d2c99f3f6e0"
+    build_dependencies: ["dev-libs/libdisplay-info", "dev-libs/libinput", "gui-libs/wayland", "gui-libs/wayland-protocols", "media-libs/mesa", "sys-apps/eudev", "sys-apps/hwdata", "sys-apps/seatd", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/libdrm", "x11-libs/libxkbcommon", "x11-libs/pixman"]
+    runtime_dependencies: ["dev-libs/libdisplay-info", "dev-libs/libinput", "gui-libs/wayland", "media-libs/mesa", "sys-apps/elogind", "sys-apps/eudev", "sys-apps/seatd", "sys-libs/libdrm", "x11-libs/libxkbcommon", "x11-libs/pixman"]
   - category: "media-libs"
     name: "mesa"
     version: "26.3.3"
