@@ -197,6 +197,13 @@ packages:
     build_dependencies: ["dev-lang/python", "sys-devel/gcc", "sys-libs/glibc"]
     runtime_dependencies: ["sys-libs/glibc", "sys-libs/libstdc++"]
   - category: "sys-devel"
+    name: "patch"
+    version: "2.8.1"
+    description: "GNU patch program"
+    upstream_commit: "c2910144fe782b76222a694e59ae3d3fb94bca70"
+    build_dependencies: ["sys-apps/bash", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/make", "sys-devel/texinfo", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-devel"
     name: "pkgconf"
     version: "3.0.9"
     description: "Compiler and linker metadata toolkit"
