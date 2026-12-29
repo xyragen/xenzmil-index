@@ -57,6 +57,13 @@ packages:
     build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/bison", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/pkgconf", "sys-devel/texinfo", "sys-libs/glibc"]
     runtime_dependencies: ["sys-libs/glibc"]
   - category: "sys-apps"
+    name: "gawk"
+    version: "5.4.2"
+    description: "GNU awk pattern scanning language"
+    upstream_commit: "fbf218a5c15705b108d38a78804f2fe52175e6c7"
+    build_dependencies: ["sys-apps/bash", "sys-devel/gcc", "sys-devel/make", "sys-devel/patch", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-apps"
     name: "grep"
     version: "3.12"
     description: "GNU pattern matching utility"
