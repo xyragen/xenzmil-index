@@ -190,6 +190,13 @@ packages:
     build_dependencies: ["sys-apps/bash", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/texinfo", "sys-libs/glibc"]
     runtime_dependencies: ["sys-libs/glibc"]
   - category: "sys-devel"
+    name: "llvm"
+    version: "23.1.8"
+    description: "LLVM compiler infrastructure with Clang and LLD"
+    upstream_commit: "8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3"
+    build_dependencies: ["dev-lang/python", "sys-devel/binutils", "sys-devel/cmake", "sys-devel/gcc", "sys-devel/ninja", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc", "sys-libs/libstdc++"]
+  - category: "sys-devel"
     name: "m4"
     version: "1.4.20"
     description: "GNU macro processor"
@@ -274,6 +281,20 @@ packages:
     build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/bison", "sys-devel/flex", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/texinfo", "sys-libs/glibc"]
     runtime_dependencies: ["sys-libs/glibc"]
   - category: "sys-libs"
+    name: "gmp"
+    version: "6.3.0"
+    description: "GNU multiple precision arithmetic library"
+    upstream_commit: "4b3b66d3328e390af894b97e0438aed90c3305be"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/m4", "sys-devel/make", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-libs"
+    name: "isl"
+    version: "0.27"
+    description: "Integer set library for polyhedral compilation"
+    upstream_commit: "80035e4c3fcbebf13a70752111f03d48a5e46dda"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/m4", "sys-devel/make", "sys-libs/glibc", "sys-libs/gmp"]
+    runtime_dependencies: ["sys-libs/glibc", "sys-libs/gmp"]
+  - category: "sys-libs"
     name: "libcap"
     version: "2.78"
     description: "POSIX capabilities library and tools"
@@ -308,6 +329,20 @@ packages:
     upstream_commit: "1ebd83d894d4fc476a23977e85a2164c28aadf6b"
     build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/make", "sys-libs/glibc"]
     runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-libs"
+    name: "mpc"
+    version: "1.4.1"
+    description: "Multiple precision complex arithmetic library"
+    upstream_commit: "532a18ae8222f928c58f7ffd1b4f0122062172bd"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/m4", "sys-devel/make", "sys-libs/glibc", "sys-libs/gmp", "sys-libs/mpfr"]
+    runtime_dependencies: ["sys-libs/glibc", "sys-libs/gmp", "sys-libs/mpfr"]
+  - category: "sys-libs"
+    name: "mpfr"
+    version: "4.2.2"
+    description: "Multiple precision floating-point computation library"
+    upstream_commit: "eaa57b856d814af32f97d5e5eb129fb986235323"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/m4", "sys-devel/make", "sys-libs/glibc", "sys-libs/gmp"]
+    runtime_dependencies: ["sys-libs/glibc", "sys-libs/gmp"]
   - category: "sys-libs"
     name: "ncurses"
     version: "6.4"
