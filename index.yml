@@ -245,6 +245,13 @@ packages:
     upstream_commit: "3fa5d8f7081ab2e38c5590ef852e0732a858bc3f"
     build_dependencies: ["dev-lang/perl", "sys-apps/bash", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-libs/glibc"]
     runtime_dependencies: ["dev-lang/perl", "sys-libs/glibc"]
+  - category: "sys-kernel"
+    name: "linux-headers"
+    version: "7.4"
+    description: "Linux kernel userspace API headers"
+    upstream_commit: "87b69755cfd30f028f8f8822a7f1ea88036f7d88"
+    build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc"]
+    runtime_dependencies: []
   - category: "sys-libs"
     name: "acl"
     version: "2.4.0"
