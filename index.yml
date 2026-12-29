@@ -658,6 +658,20 @@ packages:
     upstream_commit: "f8745da6ff1ad1e7bab384bd1f9d742439278e99"
     build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc"]
     runtime_dependencies: ["sys-libs/glibc"]
+  - category: "x11-apps"
+    name: "xkbcomp"
+    version: "1.5.0"
+    description: "XKB keymap compiler"
+    upstream_commit: "2c7789785981ad1fce3858c726615b49293f7de0"
+    build_dependencies: ["sys-devel/bison", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "x11-libs/libX11", "x11-libs/libxkbfile", "x11-misc/xkeyboard-config", "x11-proto/xorgproto"]
+    runtime_dependencies: ["x11-libs/libX11", "x11-libs/libxkbfile", "x11-misc/xkeyboard-config"]
+  - category: "x11-libs"
+    name: "libX11"
+    version: "1.8.14"
+    description: "Core X11 client library"
+    upstream_commit: "b8d5a7046a98a244ee8ca3c9c07fd617c800dde2"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "x11-libs/libxcb", "x11-libs/xtrans", "x11-misc/util-macros", "x11-proto/xorgproto"]
+    runtime_dependencies: ["x11-libs/libxcb"]
   - category: "x11-libs"
     name: "libXau"
     version: "1.0.12"
@@ -666,12 +680,82 @@ packages:
     build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "x11-proto/xorgproto"]
     runtime_dependencies: []
   - category: "x11-libs"
+    name: "libXcursor"
+    version: "1.2.3"
+    description: "X11 cursor management client library"
+    upstream_commit: "8ae6cf61b18ecddf26f72a07bbfbd1ea9f022c36"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "x11-libs/libX11", "x11-libs/libXfixes", "x11-libs/libXrender", "x11-misc/util-macros", "x11-proto/xorgproto"]
+    runtime_dependencies: ["x11-libs/libX11", "x11-libs/libXfixes", "x11-libs/libXrender"]
+  - category: "x11-libs"
     name: "libXdmcp"
     version: "1.1.5"
     description: "X Display Manager Control Protocol library"
     upstream_commit: "1192d3bc407348ff316bd3bffc791b3ac73f591b"
     build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/make", "x11-misc/util-macros"]
     runtime_dependencies: []
+  - category: "x11-libs"
+    name: "libXext"
+    version: "1.3.7"
+    description: "X11 miscellaneous extension library"
+    upstream_commit: "2a694ba264ccdb205909909abfe8b136f9156ebe"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "x11-libs/libX11", "x11-misc/util-macros", "x11-proto/xorgproto"]
+    runtime_dependencies: ["x11-libs/libX11"]
+  - category: "x11-libs"
+    name: "libXfixes"
+    version: "6.0.2"
+    description: "X11 miscellaneous fixes extension library"
+    upstream_commit: "70d5b0e37f8a759f3dbc218f22954347ceed094a"
+    build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "x11-libs/libX11", "x11-proto/xorgproto"]
+    runtime_dependencies: ["x11-libs/libX11"]
+  - category: "x11-libs"
+    name: "libXi"
+    version: "1.8.4"
+    description: "X11 Input extension client library"
+    upstream_commit: "9ea632ab9dce9ad6630ef7db9d1850ea3d0a2419"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "x11-libs/libX11", "x11-libs/libXext", "x11-libs/libXfixes", "x11-misc/util-macros", "x11-proto/xorgproto"]
+    runtime_dependencies: ["x11-libs/libX11", "x11-libs/libXext", "x11-libs/libXfixes"]
+  - category: "x11-libs"
+    name: "libXinerama"
+    version: "1.1.6"
+    description: "X11 Xinerama extension client library"
+    upstream_commit: "cc4ac9cf36fdf3815381b791e47a90b8aebc7e78"
+    build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "x11-libs/libX11", "x11-libs/libXext", "x11-proto/xorgproto"]
+    runtime_dependencies: ["x11-libs/libX11", "x11-libs/libXext"]
+  - category: "x11-libs"
+    name: "libXrandr"
+    version: "1.5.5"
+    description: "X11 RandR extension client library"
+    upstream_commit: "540c3ceef2be3e513b18002a858c7a9591dd749a"
+    build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "x11-libs/libX11", "x11-libs/libXext", "x11-libs/libXrender", "x11-proto/xorgproto"]
+    runtime_dependencies: ["x11-libs/libX11", "x11-libs/libXext", "x11-libs/libXrender"]
+  - category: "x11-libs"
+    name: "libXrender"
+    version: "0.9.13"
+    description: "X11 Render extension client library"
+    upstream_commit: "f30d654658ebf17d41141ed3ec2abf607d8a512e"
+    build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "x11-libs/libX11", "x11-proto/xorgproto"]
+    runtime_dependencies: ["x11-libs/libX11"]
+  - category: "x11-libs"
+    name: "libXtst"
+    version: "1.2.6"
+    description: "X11 Testing extension client library"
+    upstream_commit: "b95aac652cd77f66c4b472aa840b30c337b77715"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "x11-libs/libX11", "x11-libs/libXext", "x11-libs/libXi", "x11-misc/util-macros", "x11-proto/xorgproto"]
+    runtime_dependencies: ["x11-libs/libX11", "x11-libs/libXext", "x11-libs/libXi"]
+  - category: "x11-libs"
+    name: "libfontenc"
+    version: "1.1.9"
+    description: "X11 font encoding library"
+    upstream_commit: "780d1f6f192a331de7b298a96e23ebc44d2a884b"
+    build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/zlib", "x11-proto/xorgproto"]
+    runtime_dependencies: ["sys-libs/zlib"]
+  - category: "x11-libs"
+    name: "libpciaccess"
+    version: "0.19.1"
+    description: "Generic PCI access library"
+    upstream_commit: "242f9f1c03d41e6537478c47b106c751bb0a2077"
+    build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/zlib"]
+    runtime_dependencies: ["sys-libs/zlib"]
   - category: "x11-libs"
     name: "libxcb"
     version: "1.17.0"
@@ -680,11 +764,32 @@ packages:
     build_dependencies: ["dev-lang/python", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "x11-libs/libXau", "x11-libs/libXdmcp", "x11-misc/util-macros", "x11-proto/xcb-proto", "x11-proto/xorgproto"]
     runtime_dependencies: ["x11-libs/libXau", "x11-libs/libXdmcp"]
   - category: "x11-libs"
+    name: "libxcvt"
+    version: "0.1.3"
+    description: "X server VESA CVT mode library"
+    upstream_commit: "dd8631c61465cc0de5e476c7a98e56528d62b163"
+    build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf"]
+    runtime_dependencies: []
+  - category: "x11-libs"
     name: "libxkbcommon"
     version: "1.13.3"
     description: "Keyboard handling library for X11 and Wayland"
     upstream_commit: "0d62b9dd1598fae61c7432501ee038446a4f9cf8"
     build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja"]
+    runtime_dependencies: []
+  - category: "x11-libs"
+    name: "libxkbfile"
+    version: "1.2.0"
+    description: "X11 keyboard configuration file library"
+    upstream_commit: "42e5dedd7fd3c7c73f3870a8751893c03c1afc69"
+    build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "x11-libs/libX11", "x11-proto/xorgproto"]
+    runtime_dependencies: ["x11-libs/libX11"]
+  - category: "x11-libs"
+    name: "libxshmfence"
+    version: "1.3.3"
+    description: "X11 shared memory fence library"
+    upstream_commit: "89f064748554e11832a3ec783945e1f4c7fe846e"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "x11-misc/util-macros", "x11-proto/xorgproto"]
     runtime_dependencies: []
   - category: "x11-libs"
     name: "pixman"
@@ -706,6 +811,13 @@ packages:
     description: "X.Org autoconf macros"
     upstream_commit: "a9d71e3fd8e6758b70be31c586921bbbcd2a8449"
     build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/make"]
+    runtime_dependencies: []
+  - category: "x11-misc"
+    name: "xkeyboard-config"
+    version: "2.49"
+    description: "X11 keyboard configuration database"
+    upstream_commit: "2ec770a0085bf776de749e185ca40e50213fb21f"
+    build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf"]
     runtime_dependencies: []
   - category: "x11-proto"
     name: "xcb-proto"
