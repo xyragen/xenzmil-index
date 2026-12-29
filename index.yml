@@ -169,6 +169,13 @@ packages:
     build_dependencies: ["sys-apps/bash", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/bison", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/texinfo", "sys-libs/glibc"]
     runtime_dependencies: ["sys-libs/glibc"]
   - category: "sys-devel"
+    name: "gettext"
+    version: "0.26"
+    description: "GNU internationalization utilities"
+    upstream_commit: "d16c3c8f0554be9a6983bb14fae4987340f8f4c6"
+    build_dependencies: ["dev-lang/perl", "sys-apps/bash", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/bison", "sys-devel/flex", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/texinfo", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-devel"
     name: "libtool"
     version: "2.6.2"
     description: "GNU portable shared library building tool"
