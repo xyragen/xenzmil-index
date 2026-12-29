@@ -15,6 +15,13 @@ packages:
     build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/bzip2", "sys-libs/glibc", "sys-libs/libffi", "sys-libs/libuuid", "sys-libs/openssl", "sys-libs/readline", "sys-libs/sqlite", "sys-libs/xz", "sys-libs/zlib"]
     runtime_dependencies: ["sys-libs/bzip2", "sys-libs/glibc", "sys-libs/libffi", "sys-libs/libuuid", "sys-libs/openssl", "sys-libs/readline", "sys-libs/sqlite", "sys-libs/xz", "sys-libs/zlib"]
   - category: "dev-libs"
+    name: "libdisplay-info"
+    version: "0.4.0"
+    description: "EDID and DisplayID library"
+    upstream_commit: "c67a3e9bedb05ab61c7443704a1a107e76254595"
+    build_dependencies: ["sys-apps/hwdata", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf"]
+    runtime_dependencies: []
+  - category: "dev-libs"
     name: "libevdev"
     version: "1.14.0"
     description: "Wrapper library for evdev input device events"
@@ -197,6 +204,13 @@ packages:
     build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/bison", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/pkgconf", "sys-devel/texinfo", "sys-libs/glibc"]
     runtime_dependencies: ["sys-libs/glibc"]
   - category: "sys-apps"
+    name: "hwdata"
+    version: "0.414"
+    description: "Hardware identification and configuration data"
+    upstream_commit: "bd71208464bc968670687bfd0fa1b70eaa833dae"
+    build_dependencies: ["sys-devel/make"]
+    runtime_dependencies: []
+  - category: "sys-apps"
     name: "iproute2"
     version: "7.4.0"
     description: "IP routing and network configuration utilities"
@@ -245,6 +259,13 @@ packages:
     upstream_commit: "6ff6549fe68d1d1211570f0784e29a4de35b478b"
     build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/glibc", "sys-libs/ncurses"]
     runtime_dependencies: ["sys-libs/glibc", "sys-libs/ncurses"]
+  - category: "sys-apps"
+    name: "seatd"
+    version: "0.9.3"
+    description: "Seat management daemon and libseat library"
+    upstream_commit: "daa8196e10b180b8b0caeafa8e5f860eb1bd6706"
+    build_dependencies: ["sys-apps/elogind", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf"]
+    runtime_dependencies: ["sys-apps/elogind"]
   - category: "sys-apps"
     name: "sed"
     version: "4.10"
