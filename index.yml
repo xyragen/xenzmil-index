@@ -155,6 +155,13 @@ packages:
     build_dependencies: ["dev-lang/perl", "sys-apps/bash", "sys-devel/autoconf", "sys-devel/gcc", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/texinfo", "sys-libs/glibc"]
     runtime_dependencies: ["dev-lang/perl", "sys-devel/autoconf", "sys-libs/glibc"]
   - category: "sys-devel"
+    name: "flex"
+    version: "2.7.9"
+    description: "fast lexical analyzer generator"
+    upstream_commit: "777cf0484690f0e9ec27fdb304f2a21127dc2b19"
+    build_dependencies: ["sys-apps/bash", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/bison", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/texinfo", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-devel"
     name: "m4"
     version: "1.4.20"
     description: "GNU macro processor"
