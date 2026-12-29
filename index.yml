@@ -169,6 +169,13 @@ packages:
     build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/bison", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/pkgconf", "sys-devel/texinfo", "sys-libs/glibc"]
     runtime_dependencies: ["sys-libs/glibc"]
   - category: "sys-apps"
+    name: "shadow"
+    version: "4.11.1"
+    description: "Account and password management utilities"
+    upstream_commit: "eccf1c569c7ac3b9e3b535c91b6ed3c329e9ec8c"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/m4", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/glibc", "sys-libs/libxcrypt", "sys-libs/pam"]
+    runtime_dependencies: ["sys-libs/glibc", "sys-libs/libxcrypt", "sys-libs/pam"]
+  - category: "sys-apps"
     name: "tar"
     version: "1.35"
     description: "GNU archiving utility"
