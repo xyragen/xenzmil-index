@@ -162,6 +162,13 @@ packages:
     build_dependencies: ["dev-lang/perl", "sys-apps/bash", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/texinfo", "sys-libs/glibc"]
     runtime_dependencies: ["sys-devel/m4", "sys-libs/glibc"]
   - category: "sys-devel"
+    name: "cmake"
+    version: "4.5.2"
+    description: "Cross-platform make system"
+    upstream_commit: "0bca5ed0ddac81c0201c8ff9979e495cf16c7ca0"
+    build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc", "sys-libs/libstdc++"]
+  - category: "sys-devel"
     name: "flex"
     version: "2.7.9"
     description: "fast lexical analyzer generator"
