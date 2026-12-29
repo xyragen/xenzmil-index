@@ -84,6 +84,13 @@ packages:
     upstream_commit: "a7babcb8e6361719bf18fa96f11354d125447500"
     build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/m4", "sys-devel/make"]
     runtime_dependencies: []
+  - category: "media-sound"
+    name: "pipewire"
+    version: "1.6.12"
+    description: "Low-latency audio and video server"
+    upstream_commit: "d3069f761fe7d6e54980d55d59de22ce8cdf6bb4"
+    build_dependencies: ["dev-lang/python", "media-sound/alsa-lib", "sys-apps/dbus", "sys-apps/eudev", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/readline"]
+    runtime_dependencies: ["media-sound/alsa-lib", "sys-apps/dbus", "sys-apps/eudev", "sys-libs/readline"]
   - category: "net-misc"
     name: "curl"
     version: "8.24.0"
