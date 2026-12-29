@@ -134,6 +134,13 @@ packages:
     build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc", "sys-libs/xz", "sys-libs/zlib", "sys-libs/zstd"]
     runtime_dependencies: ["sys-libs/glibc", "sys-libs/xz", "sys-libs/zlib", "sys-libs/zstd"]
   - category: "sys-devel"
+    name: "m4"
+    version: "1.4.20"
+    description: "GNU macro processor"
+    upstream_commit: "8103916f2cbf885cae4f6c7c6e6f142f4b8c43f2"
+    build_dependencies: ["sys-apps/bash", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/make", "sys-devel/patch", "sys-devel/pkgconf", "sys-devel/texinfo", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-devel"
     name: "make"
     version: "4.4.1"
     description: "GNU make build utility"
