@@ -127,6 +127,13 @@ packages:
     build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/bison", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/pkgconf", "sys-devel/texinfo", "sys-libs/glibc"]
     runtime_dependencies: ["sys-apps/gzip", "sys-apps/zstd", "sys-libs/bzip2", "sys-libs/glibc", "sys-libs/xz"]
   - category: "sys-apps"
+    name: "util-linux"
+    version: "2.42.4"
+    description: "System administration utilities from util-linux"
+    upstream_commit: "d76cbf8f13e65ff657344f7f6a90042cf755ba59"
+    build_dependencies: ["dev-lang/python", "sys-devel/binutils", "sys-devel/bison", "sys-devel/flex", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/glibc", "sys-libs/ncurses", "sys-libs/readline", "sys-libs/zlib"]
+    runtime_dependencies: ["sys-libs/glibc", "sys-libs/libuuid", "sys-libs/ncurses", "sys-libs/readline", "sys-libs/zlib"]
+  - category: "sys-apps"
     name: "which"
     version: "2.26"
     description: "Show the full path of shell commands"
