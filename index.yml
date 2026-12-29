@@ -1,0 +1,289 @@
+schema: 2
+packages:
+  - category: "dev-lang"
+    name: "perl"
+    version: "5.44.0"
+    description: "Practical Extraction and Report Language interpreter"
+    upstream_commit: "e634cc838fb1785dfafb5d13b52807ea16b5c52c"
+    build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/gdbm", "sys-libs/glibc", "sys-libs/libxcrypt"]
+    runtime_dependencies: ["sys-libs/gdbm", "sys-libs/glibc", "sys-libs/libxcrypt"]
+  - category: "dev-lang"
+    name: "python"
+    version: "3.14.11"
+    description: "Python programming language interpreter"
+    upstream_commit: "28de0e370c679378fe11ef1de8aecc6df1329e99"
+    build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/bzip2", "sys-libs/glibc", "sys-libs/libffi", "sys-libs/libuuid", "sys-libs/openssl", "sys-libs/readline", "sys-libs/sqlite", "sys-libs/xz", "sys-libs/zlib"]
+    runtime_dependencies: ["sys-libs/bzip2", "sys-libs/glibc", "sys-libs/libffi", "sys-libs/libuuid", "sys-libs/openssl", "sys-libs/readline", "sys-libs/sqlite", "sys-libs/xz", "sys-libs/zlib"]
+  - category: "sys-apps"
+    name: "bash"
+    version: "5.3"
+    description: "GNU Bourne Again shell"
+    upstream_commit: "b8c60bc9ca365f8261fa97900b6fa939f6ebc303"
+    build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-devel/texinfo", "sys-libs/glibc", "sys-libs/ncurses", "sys-libs/readline"]
+    runtime_dependencies: ["sys-libs/glibc", "sys-libs/ncurses", "sys-libs/readline"]
+  - category: "sys-apps"
+    name: "coreutils"
+    version: "9.13"
+    description: "GNU core userland utilities"
+    upstream_commit: "ccc5a8f55e876f7e07c2af1cdbcb2417fc6a6dc9"
+    build_dependencies: ["dev-lang/perl", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/bison", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/gperf", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/pkgconf", "sys-devel/texinfo", "sys-libs/acl", "sys-libs/attr", "sys-libs/glibc", "sys-libs/libcap", "sys-libs/openssl"]
+    runtime_dependencies: ["sys-libs/acl", "sys-libs/attr", "sys-libs/glibc", "sys-libs/libcap", "sys-libs/openssl"]
+  - category: "sys-apps"
+    name: "dash"
+    version: "0.5.13.6"
+    description: "POSIX compatible system shell"
+    upstream_commit: "0a896bfccbefdd5e79ae8ef6061f7e17e20c03f4"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-apps"
+    name: "diffutils"
+    version: "3.12"
+    description: "GNU file comparison utilities"
+    upstream_commit: "16681a3cbcea47e82683c713b0dac7d59d85a6fa"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/bison", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/pkgconf", "sys-devel/texinfo", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-apps"
+    name: "file"
+    version: "5.48"
+    description: "File type identification utility and magic library"
+    upstream_commit: "eb754ace19fed5481d8142426543100a2d6bae4e"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/make", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-apps"
+    name: "findutils"
+    version: "4.11.0"
+    description: "GNU file search utilities"
+    upstream_commit: "66fc81d477f9e0e3dadeb80800c967d901f43ca7"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/bison", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/pkgconf", "sys-devel/texinfo", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-apps"
+    name: "grep"
+    version: "3.12"
+    description: "GNU pattern matching utility"
+    upstream_commit: "3f8c09ec197a2ced82855f9ecd2cbc83874379ab"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/bison", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/pkgconf", "sys-devel/texinfo", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-apps"
+    name: "gzip"
+    version: "1.15"
+    description: "GNU compression utility"
+    upstream_commit: "e6263160768c73f6117f3c1de78291a60f2cb796"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/bison", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/pkgconf", "sys-devel/texinfo", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-apps"
+    name: "kbd"
+    version: "2.10.0"
+    description: "Linux keyboard tools and console keymaps"
+    upstream_commit: "8eff1ed9100ed14e455f5438101037d6320474bd"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-apps"
+    name: "kmod"
+    version: "34.4"
+    description: "Linux kernel module handling tools and library"
+    upstream_commit: "afba40d4443440b98019279791685da3edf6bc30"
+    build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/glibc", "sys-libs/openssl", "sys-libs/xz", "sys-libs/zlib"]
+    runtime_dependencies: ["sys-libs/glibc", "sys-libs/openssl", "sys-libs/xz", "sys-libs/zlib"]
+  - category: "sys-apps"
+    name: "less"
+    version: "717"
+    description: "Terminal pager"
+    upstream_commit: "ce9d069d09e040cfeabcb9df08f1d3b9f85b731a"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc", "sys-libs/ncurses"]
+    runtime_dependencies: ["sys-libs/glibc", "sys-libs/ncurses"]
+  - category: "sys-apps"
+    name: "openrc"
+    version: "0.64.4"
+    description: "Dependency based init system and service manager"
+    upstream_commit: "c9831d29ac1796375192ee4b9dddcc3c09ef1e44"
+    build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/glibc", "sys-libs/libcap", "sys-libs/pam"]
+    runtime_dependencies: ["sys-apps/dash", "sys-libs/glibc", "sys-libs/libcap", "sys-libs/pam"]
+  - category: "sys-apps"
+    name: "procps"
+    version: "4.0.8"
+    description: "System and process monitoring utilities"
+    upstream_commit: "6ff6549fe68d1d1211570f0784e29a4de35b478b"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/glibc", "sys-libs/ncurses"]
+    runtime_dependencies: ["sys-libs/glibc", "sys-libs/ncurses"]
+  - category: "sys-apps"
+    name: "sed"
+    version: "4.10"
+    description: "GNU stream editor"
+    upstream_commit: "89b7a2224d4faa9d8baf76094b1232ad1477ef3e"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/bison", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/pkgconf", "sys-devel/texinfo", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-apps"
+    name: "tar"
+    version: "1.35"
+    description: "GNU archiving utility"
+    upstream_commit: "e545d446dfe6564265cdf4186641ee76f4acc7fa"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/bison", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/pkgconf", "sys-devel/texinfo", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-apps/gzip", "sys-apps/zstd", "sys-libs/bzip2", "sys-libs/glibc", "sys-libs/xz"]
+  - category: "sys-apps"
+    name: "which"
+    version: "2.26"
+    description: "Show the full path of shell commands"
+    upstream_commit: "05826fa495ea32f55bd1b87c8bc790b2a2f211ec"
+    build_dependencies: ["sys-apps/bash", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/pkgconf", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-apps"
+    name: "zstd"
+    version: "1.5.7"
+    description: "Zstandard compression command line tools"
+    upstream_commit: "f8745da6ff1ad1e7bab384bd1f9d742439278e99"
+    build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc", "sys-libs/xz", "sys-libs/zlib", "sys-libs/zstd"]
+    runtime_dependencies: ["sys-libs/glibc", "sys-libs/xz", "sys-libs/zlib", "sys-libs/zstd"]
+  - category: "sys-devel"
+    name: "make"
+    version: "4.4.1"
+    description: "GNU make build utility"
+    upstream_commit: "d66a65ad5a0e31b287f53930b0f09e31801f1613"
+    build_dependencies: ["dev-vcs/git", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/m4", "sys-devel/pkgconf", "sys-devel/texinfo", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-devel"
+    name: "meson"
+    version: "1.13.1"
+    description: "High performance build system"
+    upstream_commit: "e23266bd72b9b7e722ca0af59d6b6bd05e9177af"
+    build_dependencies: ["dev-lang/python"]
+    runtime_dependencies: ["dev-lang/python", "sys-devel/ninja"]
+  - category: "sys-devel"
+    name: "ninja"
+    version: "1.13.2"
+    description: "Small fast build system"
+    upstream_commit: "3441b633c2fe2c494e958780ba0f4227b1327634"
+    build_dependencies: ["dev-lang/python", "sys-devel/gcc", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc", "sys-libs/libstdc++"]
+  - category: "sys-devel"
+    name: "pkgconf"
+    version: "3.0.9"
+    description: "Compiler and linker metadata toolkit"
+    upstream_commit: "de4aff448030f98a5cb06292234bc14e07bacc83"
+    build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-libs"
+    name: "acl"
+    version: "2.4.0"
+    description: "Access control list library and tools"
+    upstream_commit: "3589787cd589b34bdd9265936e17190b6d3f17d1"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-libs/attr", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-libs"
+    name: "attr"
+    version: "2.6.0"
+    description: "Extended attributes library and tools"
+    upstream_commit: "c440855d6b33446edf4b5eb1a2d892281f15a99b"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-libs"
+    name: "bzip2"
+    version: "1.0.8"
+    description: "Block sorting file compressor and library"
+    upstream_commit: "6a8690fc8d26c815e798c588f796eabe9d684cf0"
+    build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-libs"
+    name: "expat"
+    version: "2.8.0"
+    description: "Stream oriented XML parser library"
+    upstream_commit: "6345e05baa634fbd60ace0134228cb6af4cfdaef"
+    build_dependencies: ["sys-apps/bash", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/make", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-libs"
+    name: "gdbm"
+    version: "1.26"
+    description: "GNU database library"
+    upstream_commit: "8ca8f03ab6cc125139a395ec2d522aebb15f8060"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/bison", "sys-devel/flex", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/texinfo", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-libs"
+    name: "libcap"
+    version: "2.78"
+    description: "POSIX capabilities library and tools"
+    upstream_commit: "a1fef85d27d0ee12729a64d1c9b2183c6007e56a"
+    build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-libs"
+    name: "libffi"
+    version: "3.8.3"
+    description: "Foreign function interface library"
+    upstream_commit: "0051b11c99779f8aa9ea912919c8421dea3e7a24"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/make", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-libs"
+    name: "libuuid"
+    version: "2.42.4"
+    description: "Universally unique identifier library from util-linux"
+    upstream_commit: "d76cbf8f13e65ff657344f7f6a90042cf755ba59"
+    build_dependencies: ["dev-lang/python", "sys-devel/binutils", "sys-devel/bison", "sys-devel/flex", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-libs"
+    name: "libxcrypt"
+    version: "4.5.2"
+    description: "Extended crypt library for password hashing"
+    upstream_commit: "db70b42bd7b2a5b00a8580c8dec0aa66791c950a"
+    build_dependencies: ["dev-lang/perl", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-libs"
+    name: "libyaml"
+    version: "0.2.7"
+    description: "YAML 1.1 parser and emitter library"
+    upstream_commit: "1ebd83d894d4fc476a23977e85a2164c28aadf6b"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/make", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-libs"
+    name: "ncurses"
+    version: "6.4"
+    description: "Terminal screen handling and optimization library"
+    upstream_commit: "79b9071f2be20a24c7be031655a5638f6032f29f"
+    build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-libs"
+    name: "openssl"
+    version: "4.1.1"
+    description: "Cryptography and TLS toolkit"
+    upstream_commit: "e6d19b7ea82019f3b12f1dc6c291e4d7bda36e39"
+    build_dependencies: ["dev-lang/perl", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-libs"
+    name: "pam"
+    version: "1.7.4"
+    description: "Pluggable authentication modules for Linux"
+    upstream_commit: "a9eba8dc365abcf52e747240a67c280cf7050bfd"
+    build_dependencies: ["sys-devel/binutils", "sys-devel/bison", "sys-devel/flex", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/glibc", "sys-libs/libxcrypt"]
+    runtime_dependencies: ["sys-libs/glibc", "sys-libs/libxcrypt"]
+  - category: "sys-libs"
+    name: "readline"
+    version: "8.3"
+    description: "GNU line editing and history library"
+    upstream_commit: "447b8290b3e2e2d117dc8e9cdb83b0dc6448a638"
+    build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc", "sys-libs/ncurses"]
+    runtime_dependencies: ["sys-libs/glibc", "sys-libs/ncurses"]
+  - category: "sys-libs"
+    name: "sqlite"
+    version: "3.55.0"
+    description: "SQL database engine and command line tool"
+    upstream_commit: "65ceee7c97b1ec3db2c2e76a78f3c254abc1d473"
+    build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc", "sys-libs/readline", "sys-libs/zlib"]
+    runtime_dependencies: ["sys-libs/glibc", "sys-libs/readline", "sys-libs/zlib"]
+  - category: "sys-libs"
+    name: "xz"
+    version: "5.8.5"
+    description: "XZ Utils compression and decompression tools"
+    upstream_commit: "4ff438ec456af147cd881dc2e168c7d555ef5b51"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-libs"
+    name: "zlib"
+    version: "1.4"
+    description: "Compression and decompression library"
+    upstream_commit: "99623ef7097352da7993ba614161fd6a311e046e"
+    build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-libs"
+    name: "zstd"
+    version: "1.5.7"
+    description: "Zstandard compression library"
+    upstream_commit: "f8745da6ff1ad1e7bab384bd1f9d742439278e99"
+    build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
