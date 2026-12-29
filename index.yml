@@ -91,6 +91,13 @@ packages:
     upstream_commit: "dec13ab65fd1479d0d70a320aeac692fd289dcf2"
     build_dependencies: ["dev-lang/perl", "net-misc/curl", "sys-apps/bash", "sys-devel/gcc", "sys-devel/make", "sys-libs/zlib"]
     runtime_dependencies: ["dev-lang/perl", "net-misc/curl", "sys-apps/bash", "sys-apps/coreutils", "sys-apps/grep", "sys-apps/sed", "sys-libs/zlib"]
+  - category: "gui-apps"
+    name: "swaybg"
+    version: "1.2.2"
+    description: "Wallpaper utility for Wayland compositors"
+    upstream_commit: "a59ea3dbe543b44177ad1b5bdb4afa1c5be9b9d2"
+    build_dependencies: ["gui-libs/wayland", "gui-libs/wayland-protocols", "media-libs/cairo", "media-libs/gdk-pixbuf", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf"]
+    runtime_dependencies: ["gui-libs/wayland", "media-libs/cairo", "media-libs/gdk-pixbuf"]
   - category: "gui-libs"
     name: "wayland"
     version: "1.26.0"
@@ -777,6 +784,13 @@ packages:
     upstream_commit: "f57878217f12788daa3845ef7cd6b6676f2d755b"
     build_dependencies: ["dev-libs/glib", "sys-apps/dbus", "sys-apps/eudev", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/libdrm", "sys-libs/openssl", "x11-apps/xkbcomp", "x11-libs/libX11", "x11-libs/libXau", "x11-libs/libXdmcp", "x11-libs/libXfixes", "x11-libs/libXfont2", "x11-libs/libfontenc", "x11-libs/libpciaccess", "x11-libs/libxcvt", "x11-libs/libxkbcommon", "x11-libs/libxkbfile", "x11-libs/libxshmfence", "x11-libs/pixman", "x11-libs/xtrans", "x11-misc/util-macros", "x11-misc/xkeyboard-config", "x11-proto/xorgproto"]
     runtime_dependencies: ["media-libs/freetype", "sys-apps/eudev", "sys-libs/libdrm", "sys-libs/openssl", "sys-libs/zlib", "x11-apps/xkbcomp", "x11-libs/libX11", "x11-libs/libXau", "x11-libs/libXdmcp", "x11-libs/libXfixes", "x11-libs/libXfont2", "x11-libs/libfontenc", "x11-libs/libpciaccess", "x11-libs/libxcvt", "x11-libs/libxkbfile", "x11-libs/libxshmfence", "x11-libs/pixman", "x11-libs/xtrans", "x11-misc/xkeyboard-config"]
+  - category: "x11-drivers"
+    name: "xf86-input-libinput"
+    version: "1.5.0"
+    description: "X.Org libinput input driver"
+    upstream_commit: "c712930ef4b544a5036fe2f55fd2ade9efb8ea78"
+    build_dependencies: ["dev-libs/libinput", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "x11-base/xorg-server", "x11-proto/xorgproto"]
+    runtime_dependencies: ["dev-libs/libinput", "x11-base/xorg-server"]
   - category: "x11-libs"
     name: "libX11"
     version: "1.8.14"
