@@ -29,6 +29,13 @@ packages:
     build_dependencies: ["dev-lang/python", "dev-libs/pcre2", "sys-apps/util-linux", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/libffi", "sys-libs/zlib"]
     runtime_dependencies: ["dev-libs/pcre2", "sys-libs/libffi", "sys-libs/zlib"]
   - category: "dev-libs"
+    name: "json-c"
+    version: "0.19-20260627"
+    description: "JSON implementation in C"
+    upstream_commit: "aa716cd8d663c976b99b0f30f102ee1d8ef63146"
+    build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf"]
+    runtime_dependencies: []
+  - category: "dev-libs"
     name: "libdisplay-info"
     version: "0.4.0"
     description: "EDID and DisplayID library"
@@ -91,6 +98,20 @@ packages:
     upstream_commit: "4748d7d6088bf598e8f0858f128b9d2c99f3f6e0"
     build_dependencies: ["dev-libs/libdisplay-info", "dev-libs/libinput", "gui-libs/wayland", "gui-libs/wayland-protocols", "media-libs/mesa", "sys-apps/eudev", "sys-apps/hwdata", "sys-apps/seatd", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/libdrm", "x11-libs/libxkbcommon", "x11-libs/pixman"]
     runtime_dependencies: ["dev-libs/libdisplay-info", "dev-libs/libinput", "gui-libs/wayland", "media-libs/mesa", "sys-apps/elogind", "sys-apps/eudev", "sys-apps/seatd", "sys-libs/libdrm", "x11-libs/libxkbcommon", "x11-libs/pixman"]
+  - category: "media-fonts"
+    name: "jetbrains-mono"
+    version: "2.304"
+    description: "JetBrains Mono font family"
+    upstream_commit: "cd5227bd1f61dff3bbd6c814ceaf7ffd95e947d9"
+    build_dependencies: []
+    runtime_dependencies: []
+  - category: "media-libs"
+    name: "cairo"
+    version: "1.18.6"
+    description: "2D graphics library"
+    upstream_commit: "018b3424a10ecd37450360f21454ecf0f3007e17"
+    build_dependencies: ["dev-libs/glib", "media-libs/fontconfig", "media-libs/freetype", "media-libs/libpng", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/zlib", "x11-libs/pixman"]
+    runtime_dependencies: ["dev-libs/glib", "media-libs/fontconfig", "media-libs/freetype", "media-libs/libpng", "sys-libs/zlib", "x11-libs/pixman"]
   - category: "media-libs"
     name: "fontconfig"
     version: "2.19.0"
@@ -106,12 +127,47 @@ packages:
     build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/zlib"]
     runtime_dependencies: ["sys-libs/zlib"]
   - category: "media-libs"
+    name: "fribidi"
+    version: "1.0.18"
+    description: "Free Implementation of the Unicode Bidirectional Algorithm"
+    upstream_commit: "15393e4937aa95bcf865d92143735746aeb654fa"
+    build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf"]
+    runtime_dependencies: []
+  - category: "media-libs"
+    name: "gdk-pixbuf"
+    version: "2.44.8"
+    description: "Image loading library for GTK"
+    upstream_commit: "0bd66153abb6bd548febb82337db79cbefe694b0"
+    build_dependencies: ["dev-libs/glib", "media-libs/libpng", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf"]
+    runtime_dependencies: ["dev-libs/glib", "media-libs/libpng"]
+  - category: "media-libs"
+    name: "harfbuzz"
+    version: "15.2.0"
+    description: "OpenType text shaping engine"
+    upstream_commit: "ed51d202cfd0c29372d3ee056eb0dc715688a410"
+    build_dependencies: ["dev-libs/glib", "media-libs/freetype", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/zlib"]
+    runtime_dependencies: ["dev-libs/glib", "media-libs/freetype", "sys-libs/zlib"]
+  - category: "media-libs"
+    name: "libpng"
+    version: "1.6.59"
+    description: "Portable Network Graphics library"
+    upstream_commit: "cd952f49f95bb27154ae77dbb103032d95f6e580"
+    build_dependencies: ["sys-devel/gcc", "sys-devel/make", "sys-libs/zlib"]
+    runtime_dependencies: ["sys-libs/zlib"]
+  - category: "media-libs"
     name: "mesa"
     version: "26.3.3"
     description: "Mesa 3D graphics library with software rendering and Wayland support"
     upstream_commit: "fdf425f62482414d8de33b623f2519819b5cb6a0"
     build_dependencies: ["dev-lang/python", "gui-libs/wayland", "gui-libs/wayland-protocols", "sys-devel/gcc", "sys-devel/llvm", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/expat", "sys-libs/libdrm", "sys-libs/zlib", "sys-libs/zstd"]
     runtime_dependencies: ["gui-libs/wayland", "sys-devel/llvm", "sys-libs/expat", "sys-libs/libdrm", "sys-libs/zlib", "sys-libs/zstd"]
+  - category: "media-libs"
+    name: "pango"
+    version: "1.59.0"
+    description: "Internationalized text layout and rendering library"
+    upstream_commit: "a9c6ec8cdd188a2cfecd7f2144fb0b4e6c02425e"
+    build_dependencies: ["dev-libs/glib", "media-libs/cairo", "media-libs/fontconfig", "media-libs/freetype", "media-libs/fribidi", "media-libs/harfbuzz", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf"]
+    runtime_dependencies: ["dev-libs/glib", "media-libs/cairo", "media-libs/fontconfig", "media-libs/freetype", "media-libs/fribidi", "media-libs/harfbuzz"]
   - category: "media-sound"
     name: "alsa-lib"
     version: "1.2.16.1"
