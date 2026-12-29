@@ -15,6 +15,13 @@ packages:
     build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/bzip2", "sys-libs/glibc", "sys-libs/libffi", "sys-libs/libuuid", "sys-libs/openssl", "sys-libs/readline", "sys-libs/sqlite", "sys-libs/xz", "sys-libs/zlib"]
     runtime_dependencies: ["sys-libs/bzip2", "sys-libs/glibc", "sys-libs/libffi", "sys-libs/libuuid", "sys-libs/openssl", "sys-libs/readline", "sys-libs/sqlite", "sys-libs/xz", "sys-libs/zlib"]
   - category: "dev-libs"
+    name: "libevdev"
+    version: "1.14.0"
+    description: "Wrapper library for evdev input device events"
+    upstream_commit: "d9af2e4580297e9c14715fef06621dd39d9d8a3a"
+    build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja"]
+    runtime_dependencies: []
+  - category: "dev-libs"
     name: "libnl"
     version: "3.12.0"
     description: "Netlink protocol library suite"
@@ -28,6 +35,27 @@ packages:
     upstream_commit: "dec13ab65fd1479d0d70a320aeac692fd289dcf2"
     build_dependencies: ["dev-lang/perl", "net-misc/curl", "sys-apps/bash", "sys-devel/gcc", "sys-devel/make", "sys-libs/zlib"]
     runtime_dependencies: ["dev-lang/perl", "net-misc/curl", "sys-apps/bash", "sys-apps/coreutils", "sys-apps/grep", "sys-apps/sed", "sys-libs/zlib"]
+  - category: "gui-libs"
+    name: "wayland"
+    version: "1.26.0"
+    description: "Wayland client and server libraries"
+    upstream_commit: "87cc8a8728a923fc57938faa81ba0e74f34ecdc7"
+    build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-libs/libffi"]
+    runtime_dependencies: ["sys-libs/libffi"]
+  - category: "gui-libs"
+    name: "wayland-protocols"
+    version: "1.50"
+    description: "Wayland protocol extensions"
+    upstream_commit: "3eab2dccf4bfdd85c16d312a6c8c8fbc2a6e73a8"
+    build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja"]
+    runtime_dependencies: []
+  - category: "media-sound"
+    name: "alsa-lib"
+    version: "1.2.16.1"
+    description: "ALSA audio library"
+    upstream_commit: "a7babcb8e6361719bf18fa96f11354d125447500"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/m4", "sys-devel/make"]
+    runtime_dependencies: []
   - category: "net-misc"
     name: "curl"
     version: "8.24.0"
@@ -442,6 +470,13 @@ packages:
     build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc"]
     runtime_dependencies: ["sys-libs/glibc"]
   - category: "sys-libs"
+    name: "libdrm"
+    version: "2.4.134"
+    description: "Userspace interface to kernel DRM services"
+    upstream_commit: "e984d448b8b17aab853369e6c203e53719f46de1"
+    build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja"]
+    runtime_dependencies: []
+  - category: "sys-libs"
     name: "libffi"
     version: "3.8.3"
     description: "Foreign function interface library"
@@ -539,3 +574,10 @@ packages:
     upstream_commit: "f8745da6ff1ad1e7bab384bd1f9d742439278e99"
     build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc"]
     runtime_dependencies: ["sys-libs/glibc"]
+  - category: "x11-libs"
+    name: "pixman"
+    version: "0.46.4"
+    description: "Low-level pixel manipulation library"
+    upstream_commit: "9cc163c9da0fb4da430641715313d95a6ec466d9"
+    build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja"]
+    runtime_dependencies: []
