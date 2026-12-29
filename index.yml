@@ -92,6 +92,20 @@ packages:
     build_dependencies: ["dev-libs/libdisplay-info", "dev-libs/libinput", "gui-libs/wayland", "gui-libs/wayland-protocols", "media-libs/mesa", "sys-apps/eudev", "sys-apps/hwdata", "sys-apps/seatd", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/libdrm", "x11-libs/libxkbcommon", "x11-libs/pixman"]
     runtime_dependencies: ["dev-libs/libdisplay-info", "dev-libs/libinput", "gui-libs/wayland", "media-libs/mesa", "sys-apps/elogind", "sys-apps/eudev", "sys-apps/seatd", "sys-libs/libdrm", "x11-libs/libxkbcommon", "x11-libs/pixman"]
   - category: "media-libs"
+    name: "fontconfig"
+    version: "2.19.0"
+    description: "Font configuration and customization library"
+    upstream_commit: "bf88a6f08347bb60d08c13d4d445d5191f8b87fb"
+    build_dependencies: ["media-libs/freetype", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/expat"]
+    runtime_dependencies: ["media-libs/freetype", "sys-libs/expat"]
+  - category: "media-libs"
+    name: "freetype"
+    version: "2.15.0"
+    description: "FreeType font rendering library"
+    upstream_commit: "37515cf56ba3349656049edbed89ffc6f6466f2d"
+    build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/zlib"]
+    runtime_dependencies: ["sys-libs/zlib"]
+  - category: "media-libs"
     name: "mesa"
     version: "26.3.3"
     description: "Mesa 3D graphics library with software rendering and Wayland support"
@@ -665,6 +679,13 @@ packages:
     upstream_commit: "2c7789785981ad1fce3858c726615b49293f7de0"
     build_dependencies: ["sys-devel/bison", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "x11-libs/libX11", "x11-libs/libxkbfile", "x11-misc/xkeyboard-config", "x11-proto/xorgproto"]
     runtime_dependencies: ["x11-libs/libX11", "x11-libs/libxkbfile", "x11-misc/xkeyboard-config"]
+  - category: "x11-base"
+    name: "xorg-server"
+    version: "26.1.0"
+    description: "X.Org X server"
+    upstream_commit: "f57878217f12788daa3845ef7cd6b6676f2d755b"
+    build_dependencies: ["dev-libs/glib", "sys-apps/dbus", "sys-apps/eudev", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/libdrm", "sys-libs/openssl", "x11-apps/xkbcomp", "x11-libs/libX11", "x11-libs/libXau", "x11-libs/libXdmcp", "x11-libs/libXfixes", "x11-libs/libXfont2", "x11-libs/libfontenc", "x11-libs/libpciaccess", "x11-libs/libxcvt", "x11-libs/libxkbcommon", "x11-libs/libxkbfile", "x11-libs/libxshmfence", "x11-libs/pixman", "x11-libs/xtrans", "x11-misc/util-macros", "x11-misc/xkeyboard-config", "x11-proto/xorgproto"]
+    runtime_dependencies: ["media-libs/freetype", "sys-apps/eudev", "sys-libs/libdrm", "sys-libs/openssl", "sys-libs/zlib", "x11-apps/xkbcomp", "x11-libs/libX11", "x11-libs/libXau", "x11-libs/libXdmcp", "x11-libs/libXfixes", "x11-libs/libXfont2", "x11-libs/libfontenc", "x11-libs/libpciaccess", "x11-libs/libxcvt", "x11-libs/libxkbfile", "x11-libs/libxshmfence", "x11-libs/pixman", "x11-libs/xtrans", "x11-misc/xkeyboard-config"]
   - category: "x11-libs"
     name: "libX11"
     version: "1.8.14"
@@ -707,6 +728,13 @@ packages:
     upstream_commit: "70d5b0e37f8a759f3dbc218f22954347ceed094a"
     build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "x11-libs/libX11", "x11-proto/xorgproto"]
     runtime_dependencies: ["x11-libs/libX11"]
+  - category: "x11-libs"
+    name: "libXfont2"
+    version: "2.0.10"
+    description: "X11 font rasterisation library"
+    upstream_commit: "112d4254f13f2372bdfd1da9ad1eff950cef22b9"
+    build_dependencies: ["media-libs/freetype", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/zlib", "x11-libs/libfontenc", "x11-libs/xtrans", "x11-misc/util-macros", "x11-proto/xorgproto"]
+    runtime_dependencies: ["media-libs/freetype", "sys-libs/zlib", "x11-libs/libfontenc"]
   - category: "x11-libs"
     name: "libXi"
     version: "1.8.4"
