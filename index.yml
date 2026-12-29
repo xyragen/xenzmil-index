@@ -71,6 +71,13 @@ packages:
     build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/make", "sys-libs/glibc"]
     runtime_dependencies: ["sys-libs/glibc"]
   - category: "sys-apps"
+    name: "dracut"
+    version: "113"
+    description: "Initramfs generator"
+    upstream_commit: "091b134733d685677745dd36b4acbe1a52a2c50c"
+    build_dependencies: ["sys-apps/kmod", "sys-devel/gcc", "sys-devel/make", "sys-devel/pkgconf"]
+    runtime_dependencies: ["sys-apps/bash", "sys-apps/coreutils", "sys-apps/grep", "sys-apps/kmod", "sys-apps/sed", "sys-apps/util-linux"]
+  - category: "sys-apps"
     name: "e2fsprogs"
     version: "1.47.4"
     description: "Ext2, ext3, and ext4 filesystem utilities"
