@@ -56,6 +56,13 @@ packages:
     upstream_commit: "3eab2dccf4bfdd85c16d312a6c8c8fbc2a6e73a8"
     build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja"]
     runtime_dependencies: []
+  - category: "media-libs"
+    name: "mesa"
+    version: "26.3.3"
+    description: "Mesa 3D graphics library with software rendering and Wayland support"
+    upstream_commit: "fdf425f62482414d8de33b623f2519819b5cb6a0"
+    build_dependencies: ["dev-lang/python", "gui-libs/wayland", "gui-libs/wayland-protocols", "sys-devel/gcc", "sys-devel/llvm", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/expat", "sys-libs/libdrm", "sys-libs/zlib", "sys-libs/zstd"]
+    runtime_dependencies: ["gui-libs/wayland", "sys-devel/llvm", "sys-libs/expat", "sys-libs/libdrm", "sys-libs/zlib", "sys-libs/zstd"]
   - category: "media-sound"
     name: "alsa-lib"
     version: "1.2.16.1"
@@ -450,9 +457,9 @@ packages:
     runtime_dependencies: ["sys-libs/glibc"]
   - category: "sys-libs"
     name: "expat"
-    version: "2.8.0"
+    version: "2.11.0"
     description: "Stream oriented XML parser library"
-    upstream_commit: "6345e05baa634fbd60ace0134228cb6af4cfdaef"
+    upstream_commit: "bbdb35e85b68284cb20ad8876c56e9b80175babb"
     build_dependencies: ["sys-apps/bash", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/make", "sys-libs/glibc"]
     runtime_dependencies: ["sys-libs/glibc"]
   - category: "sys-libs"
