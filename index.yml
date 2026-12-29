@@ -134,6 +134,13 @@ packages:
     build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc", "sys-libs/xz", "sys-libs/zlib", "sys-libs/zstd"]
     runtime_dependencies: ["sys-libs/glibc", "sys-libs/xz", "sys-libs/zlib", "sys-libs/zstd"]
   - category: "sys-devel"
+    name: "autoconf"
+    version: "2.73"
+    description: "GNU configure script generator"
+    upstream_commit: "44d712a26b0e14931bf2df57e2c9b80a2747dfce"
+    build_dependencies: ["dev-lang/perl", "sys-apps/bash", "sys-devel/automake", "sys-devel/gcc", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/pkgconf", "sys-devel/texinfo", "sys-libs/glibc"]
+    runtime_dependencies: ["dev-lang/perl", "sys-devel/m4", "sys-libs/glibc"]
+  - category: "sys-devel"
     name: "m4"
     version: "1.4.20"
     description: "GNU macro processor"
