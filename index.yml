@@ -148,6 +148,13 @@ packages:
     build_dependencies: ["dev-lang/perl", "sys-apps/bash", "sys-devel/automake", "sys-devel/gcc", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/pkgconf", "sys-devel/texinfo", "sys-libs/glibc"]
     runtime_dependencies: ["dev-lang/perl", "sys-devel/m4", "sys-libs/glibc"]
   - category: "sys-devel"
+    name: "automake"
+    version: "1.20"
+    description: "GNU Makefile generator"
+    upstream_commit: "a2ccb65b032c2a02ebc63cd59a33c2f4261ddf21"
+    build_dependencies: ["dev-lang/perl", "sys-apps/bash", "sys-devel/autoconf", "sys-devel/gcc", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/texinfo", "sys-libs/glibc"]
+    runtime_dependencies: ["dev-lang/perl", "sys-devel/autoconf", "sys-libs/glibc"]
+  - category: "sys-devel"
     name: "m4"
     version: "1.4.20"
     description: "GNU macro processor"
