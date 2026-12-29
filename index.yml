@@ -224,6 +224,13 @@ packages:
     upstream_commit: "f8745da6ff1ad1e7bab384bd1f9d742439278e99"
     build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc", "sys-libs/xz", "sys-libs/zlib", "sys-libs/zstd"]
     runtime_dependencies: ["sys-libs/glibc", "sys-libs/xz", "sys-libs/zlib", "sys-libs/zstd"]
+  - category: "sys-boot"
+    name: "grub"
+    version: "2.12"
+    description: "GRUB boot loader for BIOS and UEFI"
+    upstream_commit: "5ca9db22e8ed0dbebb2aec53722972de0680a463"
+    build_dependencies: ["dev-lang/python", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/bison", "sys-devel/flex", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/make"]
+    runtime_dependencies: ["sys-libs/zlib"]
   - category: "sys-devel"
     name: "autoconf"
     version: "2.73"
@@ -335,6 +342,13 @@ packages:
     description: "Linux kernel for x86-64"
     upstream_commit: "87b69755cfd30f028f8f8822a7f1ea88036f7d88"
     build_dependencies: ["sys-apps/bash", "sys-devel/binutils", "sys-devel/bison", "sys-devel/flex", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc"]
+    runtime_dependencies: []
+  - category: "sys-kernel"
+    name: "linux-firmware"
+    version: "20261224"
+    description: "Linux kernel firmware files"
+    upstream_commit: "6569e83cfaab540272bc7ae4a28957a00e9f8d1a"
+    build_dependencies: ["sys-apps/coreutils", "sys-apps/findutils", "sys-apps/grep", "sys-apps/sed", "sys-devel/make"]
     runtime_dependencies: []
   - category: "sys-kernel"
     name: "linux-headers"
