@@ -659,6 +659,27 @@ packages:
     build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc"]
     runtime_dependencies: ["sys-libs/glibc"]
   - category: "x11-libs"
+    name: "libXau"
+    version: "1.0.12"
+    description: "X authorization file management library"
+    upstream_commit: "a9c65683e68b3a4349afee5d7673b393fb924d2e"
+    build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "x11-proto/xorgproto"]
+    runtime_dependencies: []
+  - category: "x11-libs"
+    name: "libXdmcp"
+    version: "1.1.5"
+    description: "X Display Manager Control Protocol library"
+    upstream_commit: "1192d3bc407348ff316bd3bffc791b3ac73f591b"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/make", "x11-misc/util-macros"]
+    runtime_dependencies: []
+  - category: "x11-libs"
+    name: "libxcb"
+    version: "1.17.0"
+    description: "X protocol C-language Binding library"
+    upstream_commit: "622152ee42a310876f10602601206954b8d0613e"
+    build_dependencies: ["dev-lang/python", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "x11-libs/libXau", "x11-libs/libXdmcp", "x11-misc/util-macros", "x11-proto/xcb-proto", "x11-proto/xorgproto"]
+    runtime_dependencies: ["x11-libs/libXau", "x11-libs/libXdmcp"]
+  - category: "x11-libs"
     name: "libxkbcommon"
     version: "1.13.3"
     description: "Keyboard handling library for X11 and Wayland"
@@ -671,4 +692,32 @@ packages:
     description: "Low-level pixel manipulation library"
     upstream_commit: "9cc163c9da0fb4da430641715313d95a6ec466d9"
     build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja"]
+    runtime_dependencies: []
+  - category: "x11-libs"
+    name: "xtrans"
+    version: "1.6.0"
+    description: "X transport library interface headers"
+    upstream_commit: "cf05ba4a10c90da2c63805a5375e983b174e28b0"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/make", "x11-misc/util-macros"]
+    runtime_dependencies: []
+  - category: "x11-misc"
+    name: "util-macros"
+    version: "1.20.2"
+    description: "X.Org autoconf macros"
+    upstream_commit: "a9d71e3fd8e6758b70be31c586921bbbcd2a8449"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/make"]
+    runtime_dependencies: []
+  - category: "x11-proto"
+    name: "xcb-proto"
+    version: "1.17.0"
+    description: "XCB protocol descriptions and Python code generator"
+    upstream_commit: "77d7fc04da729ddc5ed4aacf30253726fac24dca"
+    build_dependencies: ["dev-lang/python", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/make"]
+    runtime_dependencies: ["dev-lang/python"]
+  - category: "x11-proto"
+    name: "xorgproto"
+    version: "2026.1"
+    description: "X.Org protocol headers and pkg-config metadata"
+    upstream_commit: "6d3907b6d5dc4aa7d7ee6ee5d7d8714e7466630b"
+    build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf"]
     runtime_dependencies: []
