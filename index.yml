@@ -211,6 +211,13 @@ packages:
     build_dependencies: ["sys-apps/bash", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/pkgconf", "sys-libs/glibc"]
     runtime_dependencies: ["sys-libs/glibc"]
   - category: "sys-apps"
+    name: "xenz"
+    version: "0.1"
+    description: "Xenz package manager and system tool"
+    upstream_commit: "4b09e3e14977b05c3595f1f32b8790a41463facf"
+    build_dependencies: ["sys-devel/cmake", "sys-devel/gcc", "sys-libs/libyaml"]
+    runtime_dependencies: ["sys-libs/libyaml"]
+  - category: "sys-apps"
     name: "zstd"
     version: "1.5.7"
     description: "Zstandard compression command line tools"
