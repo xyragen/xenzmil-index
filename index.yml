@@ -14,6 +14,13 @@ packages:
     upstream_commit: "28de0e370c679378fe11ef1de8aecc6df1329e99"
     build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/bzip2", "sys-libs/glibc", "sys-libs/libffi", "sys-libs/libuuid", "sys-libs/openssl", "sys-libs/readline", "sys-libs/sqlite", "sys-libs/xz", "sys-libs/zlib"]
     runtime_dependencies: ["sys-libs/bzip2", "sys-libs/glibc", "sys-libs/libffi", "sys-libs/libuuid", "sys-libs/openssl", "sys-libs/readline", "sys-libs/sqlite", "sys-libs/xz", "sys-libs/zlib"]
+  - category: "dev-libs"
+    name: "libnl"
+    version: "3.12.0"
+    description: "Netlink protocol library suite"
+    upstream_commit: "43878680c994989f16637dc47be19bb8dc154985"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/m4", "sys-devel/make"]
+    runtime_dependencies: []
   - category: "dev-vcs"
     name: "git"
     version: "2.98.0"
@@ -224,6 +231,13 @@ packages:
     upstream_commit: "05826fa495ea32f55bd1b87c8bc790b2a2f211ec"
     build_dependencies: ["sys-apps/bash", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/pkgconf", "sys-libs/glibc"]
     runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-apps"
+    name: "wpa_supplicant"
+    version: "2.12.2"
+    description: "WPA and WPA2 supplicant for wireless networks"
+    upstream_commit: "d83271ea6a6346d2879c3cc31d18ae7f35695992"
+    build_dependencies: ["dev-libs/libnl", "sys-devel/gcc", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/openssl"]
+    runtime_dependencies: ["dev-libs/libnl", "sys-libs/openssl"]
   - category: "sys-apps"
     name: "xenz"
     version: "0.1"
