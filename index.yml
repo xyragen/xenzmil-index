@@ -36,6 +36,13 @@ packages:
     build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc"]
     runtime_dependencies: ["sys-libs/glibc"]
   - category: "sys-apps"
+    name: "dbus"
+    version: "1.16.6"
+    description: "Message bus system for inter-process communication"
+    upstream_commit: "689ea365b8a055b84c8c22d20abfe41bac2f58be"
+    build_dependencies: ["dev-lang/python", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/expat", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/expat", "sys-libs/glibc"]
+  - category: "sys-apps"
     name: "dhcpcd"
     version: "10.5.3"
     description: "DHCP and IPv4/IPv6 network configuration client"
