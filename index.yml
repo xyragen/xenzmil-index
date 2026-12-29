@@ -36,6 +36,13 @@ packages:
     build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc"]
     runtime_dependencies: ["sys-libs/glibc"]
   - category: "sys-apps"
+    name: "dhcpcd"
+    version: "10.5.3"
+    description: "DHCP and IPv4/IPv6 network configuration client"
+    upstream_commit: "3d62ba74108e0c84d54c3c7b2b7d34ef7c86d321"
+    build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-apps"
     name: "diffutils"
     version: "3.12"
     description: "GNU file comparison utilities"
@@ -98,6 +105,13 @@ packages:
     upstream_commit: "dd6815bf8b7754c2199c7fd40186f7daa7ebbd2c"
     build_dependencies: ["sys-devel/binutils", "sys-devel/bison", "sys-devel/flex", "sys-devel/gcc", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/glibc", "sys-libs/libcap", "sys-libs/zlib"]
     runtime_dependencies: ["sys-libs/glibc", "sys-libs/libcap", "sys-libs/zlib"]
+  - category: "sys-apps"
+    name: "iputils"
+    version: "20250605"
+    description: "Network utilities including ping, arping, and tracepath"
+    upstream_commit: "6e1cb146547eb6fbb127ffc8397a9241be0d33c2"
+    build_dependencies: ["dev-lang/python", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/glibc", "sys-libs/libcap"]
+    runtime_dependencies: ["sys-libs/glibc", "sys-libs/libcap"]
   - category: "sys-apps"
     name: "kbd"
     version: "2.10.0"
