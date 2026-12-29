@@ -1,6 +1,13 @@
 schema: 2
 packages:
   - category: "dev-lang"
+    name: "lua"
+    version: "5.4.9"
+    description: "Lua scripting language interpreter and library"
+    upstream_commit: "312b9efaa1061c2c4cad08554dbc1351c3270eef"
+    build_dependencies: ["sys-devel/gcc", "sys-devel/make"]
+    runtime_dependencies: []
+  - category: "dev-lang"
     name: "perl"
     version: "5.44.0"
     description: "Practical Extraction and Report Language interpreter"
@@ -14,6 +21,13 @@ packages:
     upstream_commit: "28de0e370c679378fe11ef1de8aecc6df1329e99"
     build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/bzip2", "sys-libs/glibc", "sys-libs/libffi", "sys-libs/libuuid", "sys-libs/openssl", "sys-libs/readline", "sys-libs/sqlite", "sys-libs/xz", "sys-libs/zlib"]
     runtime_dependencies: ["sys-libs/bzip2", "sys-libs/glibc", "sys-libs/libffi", "sys-libs/libuuid", "sys-libs/openssl", "sys-libs/readline", "sys-libs/sqlite", "sys-libs/xz", "sys-libs/zlib"]
+  - category: "dev-libs"
+    name: "glib"
+    version: "2.90.3"
+    description: "GLib core application support library"
+    upstream_commit: "a8df3fa38e3ab2518424c703063ba16947b3fe98"
+    build_dependencies: ["dev-lang/python", "dev-libs/pcre2", "sys-apps/util-linux", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/libffi", "sys-libs/zlib"]
+    runtime_dependencies: ["dev-libs/pcre2", "sys-libs/libffi", "sys-libs/zlib"]
   - category: "dev-libs"
     name: "libdisplay-info"
     version: "0.4.0"
@@ -41,6 +55,13 @@ packages:
     description: "Netlink protocol library suite"
     upstream_commit: "43878680c994989f16637dc47be19bb8dc154985"
     build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/m4", "sys-devel/make"]
+    runtime_dependencies: []
+  - category: "dev-libs"
+    name: "pcre2"
+    version: "10.50"
+    description: "Perl Compatible Regular Expressions library"
+    upstream_commit: "0553d50c83f3862d5100518110f83ff7f7fe3e49"
+    build_dependencies: ["sys-devel/gcc", "sys-devel/make"]
     runtime_dependencies: []
   - category: "dev-vcs"
     name: "git"
@@ -91,6 +112,13 @@ packages:
     upstream_commit: "d3069f761fe7d6e54980d55d59de22ce8cdf6bb4"
     build_dependencies: ["dev-lang/python", "media-sound/alsa-lib", "sys-apps/dbus", "sys-apps/eudev", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/readline"]
     runtime_dependencies: ["media-sound/alsa-lib", "sys-apps/dbus", "sys-apps/eudev", "sys-libs/readline"]
+  - category: "media-sound"
+    name: "wireplumber"
+    version: "0.5.21"
+    description: "PipeWire session and policy manager"
+    upstream_commit: "e1517228aba0b604bfdc410e4ae58a5faee1deba"
+    build_dependencies: ["dev-lang/lua", "dev-libs/glib", "media-sound/pipewire", "sys-apps/elogind", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf"]
+    runtime_dependencies: ["dev-lang/lua", "dev-libs/glib", "media-sound/pipewire", "sys-apps/elogind"]
   - category: "net-misc"
     name: "curl"
     version: "8.24.0"
