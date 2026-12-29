@@ -92,6 +92,13 @@ packages:
     build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/bison", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/pkgconf", "sys-devel/texinfo", "sys-libs/glibc"]
     runtime_dependencies: ["sys-libs/glibc"]
   - category: "sys-apps"
+    name: "iproute2"
+    version: "7.4.0"
+    description: "IP routing and network configuration utilities"
+    upstream_commit: "dd6815bf8b7754c2199c7fd40186f7daa7ebbd2c"
+    build_dependencies: ["sys-devel/binutils", "sys-devel/bison", "sys-devel/flex", "sys-devel/gcc", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/glibc", "sys-libs/libcap", "sys-libs/zlib"]
+    runtime_dependencies: ["sys-libs/glibc", "sys-libs/libcap", "sys-libs/zlib"]
+  - category: "sys-apps"
     name: "kbd"
     version: "2.10.0"
     description: "Linux keyboard tools and console keymaps"
