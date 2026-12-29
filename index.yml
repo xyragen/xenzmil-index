@@ -70,6 +70,20 @@ packages:
     upstream_commit: "0553d50c83f3862d5100518110f83ff7f7fe3e49"
     build_dependencies: ["sys-devel/gcc", "sys-devel/make"]
     runtime_dependencies: []
+  - category: "dev-libs"
+    name: "tllist"
+    version: "1.1.0"
+    description: "Typed linked list header-only C library"
+    upstream_commit: "8dcb0725c73eee9e350f41a921faf0bcd2ab9920"
+    build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja"]
+    runtime_dependencies: []
+  - category: "dev-libs"
+    name: "utf8proc"
+    version: "2.12.0"
+    description: "Unicode normalization and case mapping library"
+    upstream_commit: "79cdd5ab40c79afa559f689ffc13b76812dee1ac"
+    build_dependencies: ["sys-devel/cmake", "sys-devel/gcc", "sys-devel/ninja"]
+    runtime_dependencies: []
   - category: "dev-vcs"
     name: "git"
     version: "2.98.0"
@@ -98,6 +112,20 @@ packages:
     upstream_commit: "4748d7d6088bf598e8f0858f128b9d2c99f3f6e0"
     build_dependencies: ["dev-libs/libdisplay-info", "dev-libs/libinput", "gui-libs/wayland", "gui-libs/wayland-protocols", "media-libs/mesa", "sys-apps/eudev", "sys-apps/hwdata", "sys-apps/seatd", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/libdrm", "x11-libs/libxkbcommon", "x11-libs/pixman"]
     runtime_dependencies: ["dev-libs/libdisplay-info", "dev-libs/libinput", "gui-libs/wayland", "media-libs/mesa", "sys-apps/elogind", "sys-apps/eudev", "sys-apps/seatd", "sys-libs/libdrm", "x11-libs/libxkbcommon", "x11-libs/pixman"]
+  - category: "gui-terminals"
+    name: "foot"
+    version: "1.29.0"
+    description: "Fast Wayland terminal emulator"
+    upstream_commit: "da1a14a4ebe8154ef3609ef5faf69bad4888fba9"
+    build_dependencies: ["dev-libs/tllist", "dev-libs/utf8proc", "gui-libs/wayland", "gui-libs/wayland-protocols", "media-libs/fcft", "media-libs/fontconfig", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "x11-libs/libxkbcommon", "x11-libs/pixman"]
+    runtime_dependencies: ["dev-libs/utf8proc", "gui-libs/wayland", "media-libs/fcft", "media-libs/fontconfig", "x11-libs/libxkbcommon", "x11-libs/pixman"]
+  - category: "gui-wm"
+    name: "sway"
+    version: "1.12"
+    description: "i3-compatible Wayland compositor"
+    upstream_commit: "88869399f421d9180dd8b6ed0b5a1f4a3585d252"
+    build_dependencies: ["dev-libs/json-c", "dev-libs/libevdev", "dev-libs/libinput", "dev-libs/pcre2", "gui-libs/wayland", "gui-libs/wayland-protocols", "gui-libs/wlroots", "media-libs/cairo", "media-libs/gdk-pixbuf", "media-libs/pango", "sys-apps/eudev", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/libdrm", "x11-libs/libxkbcommon", "x11-libs/pixman"]
+    runtime_dependencies: ["dev-libs/json-c", "dev-libs/libevdev", "dev-libs/libinput", "dev-libs/pcre2", "gui-libs/wayland", "gui-libs/wlroots", "media-libs/cairo", "media-libs/gdk-pixbuf", "media-libs/pango", "sys-apps/eudev", "sys-libs/libdrm", "x11-libs/libxkbcommon", "x11-libs/pixman"]
   - category: "media-fonts"
     name: "jetbrains-mono"
     version: "2.304"
@@ -112,6 +140,13 @@ packages:
     upstream_commit: "018b3424a10ecd37450360f21454ecf0f3007e17"
     build_dependencies: ["dev-libs/glib", "media-libs/fontconfig", "media-libs/freetype", "media-libs/libpng", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/zlib", "x11-libs/pixman"]
     runtime_dependencies: ["dev-libs/glib", "media-libs/fontconfig", "media-libs/freetype", "media-libs/libpng", "sys-libs/zlib", "x11-libs/pixman"]
+  - category: "media-libs"
+    name: "fcft"
+    version: "3.4.1"
+    description: "Font loading and text shaping library"
+    upstream_commit: "11f3e6dfd9937f3651f0b84c06e9b0b8b26fc89f"
+    build_dependencies: ["dev-libs/tllist", "dev-libs/utf8proc", "media-libs/fontconfig", "media-libs/freetype", "media-libs/harfbuzz", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "x11-libs/pixman"]
+    runtime_dependencies: ["dev-libs/utf8proc", "media-libs/fontconfig", "media-libs/freetype", "media-libs/harfbuzz", "x11-libs/pixman"]
   - category: "media-libs"
     name: "fontconfig"
     version: "2.19.0"
