@@ -210,6 +210,13 @@ packages:
     upstream_commit: "de4aff448030f98a5cb06292234bc14e07bacc83"
     build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-libs/glibc"]
     runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-devel"
+    name: "texinfo"
+    version: "7.3"
+    description: "GNU documentation system"
+    upstream_commit: "3fa5d8f7081ab2e38c5590ef852e0732a858bc3f"
+    build_dependencies: ["dev-lang/perl", "sys-apps/bash", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-libs/glibc"]
+    runtime_dependencies: ["dev-lang/perl", "sys-libs/glibc"]
   - category: "sys-libs"
     name: "acl"
     version: "2.4.0"
