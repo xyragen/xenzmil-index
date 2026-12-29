@@ -14,6 +14,13 @@ packages:
     upstream_commit: "28de0e370c679378fe11ef1de8aecc6df1329e99"
     build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/bzip2", "sys-libs/glibc", "sys-libs/libffi", "sys-libs/libuuid", "sys-libs/openssl", "sys-libs/readline", "sys-libs/sqlite", "sys-libs/xz", "sys-libs/zlib"]
     runtime_dependencies: ["sys-libs/bzip2", "sys-libs/glibc", "sys-libs/libffi", "sys-libs/libuuid", "sys-libs/openssl", "sys-libs/readline", "sys-libs/sqlite", "sys-libs/xz", "sys-libs/zlib"]
+  - category: "dev-vcs"
+    name: "git"
+    version: "2.98.0"
+    description: "Distributed version control system"
+    upstream_commit: "dec13ab65fd1479d0d70a320aeac692fd289dcf2"
+    build_dependencies: ["dev-lang/perl", "net-misc/curl", "sys-apps/bash", "sys-devel/gcc", "sys-devel/make", "sys-libs/zlib"]
+    runtime_dependencies: ["dev-lang/perl", "net-misc/curl", "sys-apps/bash", "sys-apps/coreutils", "sys-apps/grep", "sys-apps/sed", "sys-libs/zlib"]
   - category: "net-misc"
     name: "curl"
     version: "8.24.0"
