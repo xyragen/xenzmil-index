@@ -134,6 +134,13 @@ packages:
     build_dependencies: ["sys-apps/util-linux", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/glibc", "sys-libs/libuuid"]
     runtime_dependencies: ["sys-libs/glibc", "sys-libs/libuuid"]
   - category: "sys-apps"
+    name: "elogind"
+    version: "257.16"
+    description: "Standalone logind and session manager for non-systemd systems"
+    upstream_commit: "1b62c6de143abafee70ab66b0470b4b6cbe3f798"
+    build_dependencies: ["sys-apps/util-linux", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/acl", "sys-libs/libcap", "sys-libs/pam"]
+    runtime_dependencies: ["sys-apps/util-linux", "sys-libs/acl", "sys-libs/libcap", "sys-libs/pam"]
+  - category: "sys-apps"
     name: "eudev"
     version: "3.3.2"
     description: "Device manager and udev replacement without systemd"
@@ -574,6 +581,13 @@ packages:
     upstream_commit: "f8745da6ff1ad1e7bab384bd1f9d742439278e99"
     build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc"]
     runtime_dependencies: ["sys-libs/glibc"]
+  - category: "x11-libs"
+    name: "libxkbcommon"
+    version: "1.13.3"
+    description: "Keyboard handling library for X11 and Wayland"
+    upstream_commit: "0d62b9dd1598fae61c7432501ee038446a4f9cf8"
+    build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja"]
+    runtime_dependencies: []
   - category: "x11-libs"
     name: "pixman"
     version: "0.46.4"
