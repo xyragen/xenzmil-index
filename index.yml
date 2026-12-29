@@ -43,6 +43,20 @@ packages:
     build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/bison", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/pkgconf", "sys-devel/texinfo", "sys-libs/glibc"]
     runtime_dependencies: ["sys-libs/glibc"]
   - category: "sys-apps"
+    name: "dosfstools"
+    version: "4.2"
+    description: "MS-DOS FAT filesystem utilities"
+    upstream_commit: "697f7692c951173c1b732901e13f72bd3182d575"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/make", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-apps"
+    name: "e2fsprogs"
+    version: "1.47.4"
+    description: "Ext2, ext3, and ext4 filesystem utilities"
+    upstream_commit: "7ee1d505ef3b37831215f490411f346fe57e9053"
+    build_dependencies: ["sys-apps/util-linux", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/glibc", "sys-libs/libuuid"]
+    runtime_dependencies: ["sys-libs/glibc", "sys-libs/libuuid"]
+  - category: "sys-apps"
     name: "file"
     version: "5.48"
     description: "File type identification utility and magic library"
