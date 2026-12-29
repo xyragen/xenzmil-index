@@ -169,6 +169,13 @@ packages:
     build_dependencies: ["sys-apps/bash", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/bison", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/texinfo", "sys-libs/glibc"]
     runtime_dependencies: ["sys-libs/glibc"]
   - category: "sys-devel"
+    name: "libtool"
+    version: "2.6.2"
+    description: "GNU portable shared library building tool"
+    upstream_commit: "309bb53a8adfb22c6e5869cc8da049bf123e5438"
+    build_dependencies: ["sys-apps/bash", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/texinfo", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-devel"
     name: "m4"
     version: "1.4.20"
     description: "GNU macro processor"
