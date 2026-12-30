@@ -519,6 +519,13 @@ packages:
     build_dependencies: ["dev-lang/perl", "sys-apps/bash", "sys-devel/autoconf", "sys-devel/gcc", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/texinfo", "sys-libs/glibc"]
     runtime_dependencies: ["dev-lang/perl", "sys-devel/autoconf", "sys-libs/glibc"]
   - category: "sys-devel"
+    name: "binutils"
+    version: "2.45.1"
+    description: "GNU binary utilities, assembler, and linker"
+    upstream_commit: "48324fde1e284293dd3d570dba597cb644921c92"
+    build_dependencies: ["sys-devel/gcc", "sys-devel/make", "sys-devel/texinfo", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-devel"
     name: "bison"
     version: "3.8.2"
     description: "GNU parser generator"
@@ -539,6 +546,13 @@ packages:
     upstream_commit: "777cf0484690f0e9ec27fdb304f2a21127dc2b19"
     build_dependencies: ["sys-apps/bash", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/bison", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/texinfo", "sys-libs/glibc"]
     runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-devel"
+    name: "gcc"
+    version: "16.1.0"
+    description: "GNU Compiler Collection for C and C++"
+    upstream_commit: "6afcc4f6da931eb93f3ab001a0dd9650ea71d1ea"
+    build_dependencies: ["sys-devel/binutils", "sys-devel/make", "sys-devel/texinfo", "sys-libs/glibc", "sys-libs/gmp", "sys-libs/isl", "sys-libs/mpc", "sys-libs/mpfr"]
+    runtime_dependencies: ["sys-libs/glibc", "sys-libs/gmp", "sys-libs/isl", "sys-libs/mpc", "sys-libs/mpfr"]
   - category: "sys-devel"
     name: "gettext"
     version: "0.26"
@@ -672,6 +686,13 @@ packages:
     upstream_commit: "8ca8f03ab6cc125139a395ec2d522aebb15f8060"
     build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/bison", "sys-devel/flex", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/texinfo", "sys-libs/glibc"]
     runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-libs"
+    name: "glibc"
+    version: "2.44"
+    description: "GNU C library"
+    upstream_commit: "c3a3a9808ad3ab4a3336836833f83288b672ccbf"
+    build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-kernel/linux-headers"]
+    runtime_dependencies: []
   - category: "sys-libs"
     name: "gmp"
     version: "6.3.0"
