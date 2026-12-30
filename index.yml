@@ -218,6 +218,13 @@ packages:
     build_dependencies: ["dev-libs/fmt", "sys-devel/cmake", "sys-devel/gcc", "sys-devel/ninja"]
     runtime_dependencies: ["dev-libs/fmt"]
   - category: "dev-libs"
+    name: "spirv-llvm-translator"
+    version: "23.1.4"
+    description: "LLVM/SPIR-V bi-directional translator library"
+    upstream_commit: "0a86eddc08bf94fd7336ec4cb486aa29d27ca54b"
+    build_dependencies: ["sys-apps/coreutils", "sys-apps/diffutils", "sys-apps/findutils", "sys-apps/gawk", "sys-apps/grep", "sys-apps/sed", "sys-devel/binutils", "sys-devel/cmake", "sys-devel/gcc", "sys-devel/llvm", "sys-devel/ninja"]
+    runtime_dependencies: ["sys-devel/llvm"]
+  - category: "dev-libs"
     name: "tllist"
     version: "1.1.0"
     description: "Typed linked list header-only C library"
