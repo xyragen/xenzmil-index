@@ -145,7 +145,7 @@ packages:
     version: "2.10.8"
     description: "Typesafe callback system for C++"
     upstream_commit: "4bb3060056adeba0bf3be0ddf5e5c9f0d9d5b29a"
-    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf"]
+    build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf"]
     runtime_dependencies: []
   - category: "dev-libs"
     name: "libxml2"
@@ -407,6 +407,13 @@ packages:
     build_dependencies: ["dev-libs/pugixml", "sys-devel/cmake", "sys-devel/gcc", "sys-devel/ninja"]
     runtime_dependencies: ["dev-libs/pugixml"]
   - category: "gui-libs"
+    name: "hyprwire"
+    version: "0.3.1"
+    description: "Wire protocol library for the Hypr ecosystem"
+    upstream_commit: "3e6865ce5fd9237b58f5b2ce5de18814df3baff5"
+    build_dependencies: ["gui-libs/hyprutils", "sys-devel/cmake", "sys-devel/gcc", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/libffi"]
+    runtime_dependencies: ["gui-libs/hyprutils", "sys-libs/libffi"]
+  - category: "gui-libs"
     name: "wayland"
     version: "1.26.0"
     description: "Wayland client and server libraries"
@@ -439,8 +446,8 @@ packages:
     version: "0.57.2"
     description: "Dynamic tiling Wayland compositor"
     upstream_commit: "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947"
-    build_dependencies: ["dev-lang/lua55", "dev-lang/python", "dev-libs/glaze", "dev-libs/glib", "dev-libs/glslang", "dev-libs/libei", "dev-libs/libinput", "dev-libs/muparser", "dev-libs/re2", "gui-libs/aquamarine", "gui-libs/hyprcursor", "gui-libs/hyprgraphics", "gui-libs/hyprland-protocols", "gui-libs/hyprlang", "gui-libs/hyprutils", "gui-libs/hyprwayland-scanner", "gui-libs/wayland", "gui-libs/wayland-protocols", "media-libs/cairo", "media-libs/lcms2", "media-libs/mesa", "media-libs/pango", "sys-devel/cmake", "sys-devel/gcc", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/libdrm", "sys-libs/libuuid", "x11-libs/libXcursor", "x11-libs/libxkbcommon", "x11-libs/pixman"]
-    runtime_dependencies: ["dev-lang/lua55", "dev-libs/glaze", "dev-libs/glib", "dev-libs/glslang", "dev-libs/libei", "dev-libs/libinput", "dev-libs/muparser", "dev-libs/re2", "gui-libs/aquamarine", "gui-libs/hyprcursor", "gui-libs/hyprgraphics", "gui-libs/hyprland-protocols", "gui-libs/hyprlang", "gui-libs/hyprutils", "gui-libs/wayland", "gui-libs/wayland-protocols", "media-libs/cairo", "media-libs/lcms2", "media-libs/mesa", "media-libs/pango", "sys-libs/libdrm", "sys-libs/libuuid", "x11-libs/libXcursor", "x11-libs/libxkbcommon", "x11-libs/pixman"]
+    build_dependencies: ["dev-lang/lua55", "dev-lang/python", "dev-libs/glaze", "dev-libs/glib", "dev-libs/glslang", "dev-libs/libei", "dev-libs/libinput", "dev-libs/muparser", "dev-libs/re2", "gui-libs/aquamarine", "gui-libs/hyprcursor", "gui-libs/hyprgraphics", "gui-libs/hyprland-protocols", "gui-libs/hyprlang", "gui-libs/hyprutils", "gui-libs/hyprwayland-scanner", "gui-libs/hyprwire", "gui-libs/wayland", "gui-libs/wayland-protocols", "media-libs/cairo", "media-libs/lcms2", "media-libs/mesa", "media-libs/pango", "sys-devel/cmake", "sys-devel/gcc", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/libdrm", "sys-libs/libuuid", "x11-libs/libXcursor", "x11-libs/libxkbcommon", "x11-libs/pixman"]
+    runtime_dependencies: ["dev-lang/lua55", "dev-libs/glaze", "dev-libs/glib", "dev-libs/glslang", "dev-libs/libei", "dev-libs/libinput", "dev-libs/muparser", "dev-libs/re2", "gui-libs/aquamarine", "gui-libs/hyprcursor", "gui-libs/hyprgraphics", "gui-libs/hyprland-protocols", "gui-libs/hyprlang", "gui-libs/hyprutils", "gui-libs/hyprwire", "gui-libs/wayland", "gui-libs/wayland-protocols", "media-libs/cairo", "media-libs/lcms2", "media-libs/mesa", "media-libs/pango", "sys-libs/libdrm", "sys-libs/libuuid", "x11-libs/libXcursor", "x11-libs/libxkbcommon", "x11-libs/pixman"]
   - category: "gui-wm"
     name: "sway"
     version: "1.12"
