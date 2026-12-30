@@ -526,6 +526,13 @@ packages:
     build_dependencies: ["sys-devel/gcc", "sys-devel/make", "sys-devel/texinfo", "sys-libs/glibc"]
     runtime_dependencies: ["sys-libs/glibc"]
   - category: "sys-devel"
+    name: "binutils-bootstrap"
+    version: "2.45.1"
+    description: "GNU binary utilities bootstrap stage built with the seed compiler"
+    upstream_commit: "48324fde1e284293dd3d570dba597cb644921c92"
+    build_dependencies: ["sys-devel/gcc", "sys-devel/make", "sys-devel/texinfo", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
+  - category: "sys-devel"
     name: "bison"
     version: "3.8.2"
     description: "GNU parser generator"
@@ -552,6 +559,13 @@ packages:
     description: "GNU Compiler Collection for C and C++"
     upstream_commit: "6afcc4f6da931eb93f3ab001a0dd9650ea71d1ea"
     build_dependencies: ["sys-devel/binutils", "sys-devel/make", "sys-devel/texinfo", "sys-libs/glibc", "sys-libs/gmp", "sys-libs/isl", "sys-libs/mpc", "sys-libs/mpfr"]
+    runtime_dependencies: ["sys-libs/glibc", "sys-libs/gmp", "sys-libs/isl", "sys-libs/mpc", "sys-libs/mpfr"]
+  - category: "sys-devel"
+    name: "gcc-bootstrap"
+    version: "16.1.0"
+    description: "GNU Compiler Collection stage-one bootstrap compiler without target libc headers"
+    upstream_commit: "6afcc4f6da931eb93f3ab001a0dd9650ea71d1ea"
+    build_dependencies: ["sys-devel/binutils-bootstrap", "sys-devel/make", "sys-devel/texinfo", "sys-libs/gmp", "sys-libs/isl", "sys-libs/mpc", "sys-libs/mpfr"]
     runtime_dependencies: ["sys-libs/glibc", "sys-libs/gmp", "sys-libs/isl", "sys-libs/mpc", "sys-libs/mpfr"]
   - category: "sys-devel"
     name: "gettext"
