@@ -113,6 +113,13 @@ packages:
     build_dependencies: ["dev-libs/libevdev", "sys-apps/elogind", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "x11-libs/libxkbcommon"]
     runtime_dependencies: ["dev-libs/libevdev", "sys-apps/elogind", "x11-libs/libxkbcommon"]
   - category: "dev-libs"
+    name: "libelf"
+    version: "0.197"
+    description: "ELF object file access library from elfutils"
+    upstream_commit: "d1e04729ece4d4fa4097a83dbbad541edaf149f7"
+    build_dependencies: ["sys-apps/coreutils", "sys-apps/diffutils", "sys-apps/findutils", "sys-apps/gawk", "sys-apps/grep", "sys-apps/sed", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/bison", "sys-devel/flex", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/m4", "sys-devel/make", "sys-libs/zlib"]
+    runtime_dependencies: []
+  - category: "dev-libs"
     name: "libepoxy"
     version: "1.5.10"
     description: "OpenGL function pointer management library"
@@ -544,8 +551,8 @@ packages:
     version: "26.3.3"
     description: "Mesa 3D graphics library with software rendering and Wayland support"
     upstream_commit: "fdf425f62482414d8de33b623f2519819b5cb6a0"
-    build_dependencies: ["dev-lang/python", "gui-libs/wayland", "gui-libs/wayland-protocols", "sys-devel/gcc", "sys-devel/llvm", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/expat", "sys-libs/libdrm", "sys-libs/zlib", "sys-libs/zstd"]
-    runtime_dependencies: ["gui-libs/wayland", "sys-devel/llvm", "sys-libs/expat", "sys-libs/libdrm", "sys-libs/zlib", "sys-libs/zstd"]
+    build_dependencies: ["dev-lang/python", "dev-libs/libelf", "gui-libs/wayland", "gui-libs/wayland-protocols", "sys-devel/gcc", "sys-devel/llvm", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/expat", "sys-libs/libdrm", "sys-libs/zlib", "sys-libs/zstd"]
+    runtime_dependencies: ["dev-libs/libelf", "gui-libs/wayland", "sys-devel/llvm", "sys-libs/expat", "sys-libs/libdrm", "sys-libs/zlib", "sys-libs/zstd"]
   - category: "media-libs"
     name: "pango"
     version: "1.59.0"
