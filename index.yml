@@ -344,6 +344,13 @@ packages:
     build_dependencies: ["sys-apps/bash", "sys-devel/gcc", "sys-devel/make", "sys-devel/patch", "sys-libs/glibc"]
     runtime_dependencies: ["sys-libs/glibc"]
   - category: "sys-apps"
+    name: "gptfdisk"
+    version: "1.0.11"
+    description: "GPT partition table editors gdisk, sgdisk, cgdisk, and fixparts"
+    upstream_commit: "e32052d3d62852008691d04aece64f4ac830a579"
+    build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc", "sys-libs/libuuid", "sys-libs/ncurses", "sys-libs/popt"]
+    runtime_dependencies: ["sys-libs/glibc", "sys-libs/libstdc++", "sys-libs/libuuid", "sys-libs/ncurses", "sys-libs/popt"]
+  - category: "sys-apps"
     name: "grep"
     version: "3.12"
     description: "GNU pattern matching utility"
@@ -400,12 +407,26 @@ packages:
     build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc", "sys-libs/ncurses"]
     runtime_dependencies: ["sys-libs/glibc", "sys-libs/ncurses"]
   - category: "sys-apps"
+    name: "nano"
+    version: "9.4"
+    description: "Small and friendly text editor"
+    upstream_commit: "4998d2b821667b38e5ae705649a2d9fa226e741d"
+    build_dependencies: ["dev-vcs/git", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/m4", "sys-devel/make", "sys-devel/texinfo", "sys-libs/glibc", "sys-libs/ncurses"]
+    runtime_dependencies: ["sys-libs/glibc", "sys-libs/ncurses"]
+  - category: "sys-apps"
     name: "openrc"
     version: "0.64.4"
     description: "Dependency based init system and service manager"
     upstream_commit: "c9831d29ac1796375192ee4b9dddcc3c09ef1e44"
     build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/glibc", "sys-libs/libcap", "sys-libs/pam"]
     runtime_dependencies: ["sys-apps/dash", "sys-libs/glibc", "sys-libs/libcap", "sys-libs/pam"]
+  - category: "sys-apps"
+    name: "parted"
+    version: "3.8.14"
+    description: "GNU partition editor"
+    upstream_commit: "e81427046db5346806574a6a9af77f6e9ec1bc8e"
+    build_dependencies: ["dev-vcs/git", "sys-apps/util-linux", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/pkgconf", "sys-devel/texinfo", "sys-libs/glibc", "sys-libs/libuuid"]
+    runtime_dependencies: ["sys-apps/util-linux", "sys-libs/glibc", "sys-libs/libuuid"]
   - category: "sys-apps"
     name: "procps"
     version: "4.0.8"
@@ -742,6 +763,13 @@ packages:
     upstream_commit: "a9eba8dc365abcf52e747240a67c280cf7050bfd"
     build_dependencies: ["sys-devel/binutils", "sys-devel/bison", "sys-devel/flex", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/glibc", "sys-libs/libxcrypt"]
     runtime_dependencies: ["sys-libs/glibc", "sys-libs/libxcrypt"]
+  - category: "sys-libs"
+    name: "popt"
+    version: "1.19"
+    description: "Command line option parsing library"
+    upstream_commit: "916e61045d268f7e37ade5ec047eb77e8299e6ad"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/m4", "sys-devel/make", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/glibc"]
   - category: "sys-libs"
     name: "readline"
     version: "8.3"
