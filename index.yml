@@ -5,8 +5,8 @@ packages:
     version: "4.14.4"
     description: "Compiler cache"
     upstream_commit: "e85c3432d7f3bed7a8da6646ca11bd7e3853c5ba"
-    build_dependencies: ["sys-devel/cmake", "sys-devel/gcc", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/zstd"]
-    runtime_dependencies: ["sys-libs/zstd"]
+    build_dependencies: ["dev-libs/fmt", "sys-devel/cmake", "sys-devel/gcc", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/zstd"]
+    runtime_dependencies: ["dev-libs/fmt", "sys-libs/zstd"]
   - category: "app-admin"
     name: "doas"
     version: "6.8.2"
@@ -120,6 +120,13 @@ packages:
     build_dependencies: ["sys-devel/cmake", "sys-devel/gcc", "sys-devel/ninja"]
     runtime_dependencies: []
   - category: "dev-libs"
+    name: "inih"
+    version: "r63"
+    description: "Simple .INI file parser"
+    upstream_commit: "611ab51f8dd7ec583543815b0de693495045fbf8"
+    build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf"]
+    runtime_dependencies: []
+  - category: "dev-libs"
     name: "json-c"
     version: "0.19-20260627"
     description: "JSON implementation in C"
@@ -205,9 +212,9 @@ packages:
     runtime_dependencies: []
   - category: "dev-libs"
     name: "libpipeline"
-    version: "2.5.7"
+    version: "1.5.8"
     description: "Pipeline manipulation library"
-    upstream_commit: "1f3c4d9cc4be7e3a844fe285d17471da83191b7e"
+    upstream_commit: "dd37cf76496b4b999509bd133657c1fc021e3a5f"
     build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf"]
     runtime_dependencies: []
   - category: "dev-libs"
@@ -216,6 +223,13 @@ packages:
     description: "Typesafe callback system for C++"
     upstream_commit: "4bb3060056adeba0bf3be0ddf5e5c9f0d9d5b29a"
     build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf"]
+    runtime_dependencies: []
+  - category: "dev-libs"
+    name: "liburcu"
+    version: "0.15.7"
+    description: "Userspace RCU library"
+    upstream_commit: "bbc6bc94901aebe6380e4e798858b995a8d3fd5d"
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf"]
     runtime_dependencies: []
   - category: "dev-libs"
     name: "libusb"
@@ -691,15 +705,15 @@ packages:
     version: "9.20.32"
     description: "DNS client tools dig, nslookup and host"
     upstream_commit: "1d7ea6e3cb45be4dddf07d868e39b3ee975dfb7a"
-    build_dependencies: ["dev-libs/libuv", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/openssl"]
-    runtime_dependencies: ["dev-libs/libuv", "sys-libs/openssl"]
+    build_dependencies: ["dev-libs/json-c", "dev-libs/liburcu", "dev-libs/libuv", "dev-libs/libxml2", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/libcap", "sys-libs/openssl", "sys-libs/readline", "sys-libs/zlib"]
+    runtime_dependencies: ["dev-libs/json-c", "dev-libs/liburcu", "dev-libs/libuv", "dev-libs/libxml2", "sys-libs/libcap", "sys-libs/openssl", "sys-libs/readline", "sys-libs/zlib"]
   - category: "net-firewall"
     name: "nftables"
     version: "1.1.7"
     description: "nft packet filtering administration tool"
     upstream_commit: "8c2f60661c9e8e85869f82db25961b45a8d07554"
-    build_dependencies: ["dev-libs/libmnl", "dev-libs/libnftnl", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf"]
-    runtime_dependencies: ["dev-libs/libmnl", "dev-libs/libnftnl"]
+    build_dependencies: ["dev-libs/libmnl", "dev-libs/libnftnl", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/gmp", "sys-libs/readline"]
+    runtime_dependencies: ["dev-libs/libmnl", "dev-libs/libnftnl", "sys-libs/gmp", "sys-libs/readline"]
   - category: "net-misc"
     name: "bridge-utils"
     version: "1.7.1"
@@ -719,8 +733,8 @@ packages:
     version: "7.2"
     description: "Query and control Ethernet devices"
     upstream_commit: "d54c8bd1d0da950280a34484026f3b3b7bdf9a19"
-    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf"]
-    runtime_dependencies: []
+    build_dependencies: ["dev-libs/libmnl", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf"]
+    runtime_dependencies: ["dev-libs/libmnl"]
   - category: "net-misc"
     name: "inetutils"
     version: "2.8"
@@ -740,8 +754,8 @@ packages:
     version: "10.7p2"
     description: "OpenSSH secure shell client and server"
     upstream_commit: "5e40d7ea67ed844661e51539d169c20f6c8cfc07"
-    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/openssl", "sys-libs/pam"]
-    runtime_dependencies: ["sys-libs/openssl", "sys-libs/pam"]
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/libxcrypt", "sys-libs/openssl", "sys-libs/pam", "sys-libs/zlib"]
+    runtime_dependencies: ["sys-libs/libxcrypt", "sys-libs/openssl", "sys-libs/pam", "sys-libs/zlib"]
   - category: "net-misc"
     name: "wget"
     version: "1.24.5"
@@ -754,8 +768,8 @@ packages:
     version: "6.17"
     description: "Wireless configuration tool"
     upstream_commit: "a52bda09d7d314f4d4ed333a0c5da51bfbaeafaf"
-    build_dependencies: ["sys-devel/gcc", "sys-devel/make"]
-    runtime_dependencies: []
+    build_dependencies: ["dev-libs/libnl", "sys-devel/gcc", "sys-devel/make"]
+    runtime_dependencies: ["dev-libs/libnl"]
   - category: "net-wireless"
     name: "rfkill"
     version: "1.0"
@@ -767,7 +781,7 @@ packages:
     name: "acpid"
     version: "2.0.34"
     description: "ACPI event daemon"
-    upstream_commit: "4d90b735fa7ac929059db75b8c2848863960418a"
+    upstream_commit: "63751fa206bb92d056f0952f879d2f7f55a10d55"
     build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf"]
     runtime_dependencies: []
   - category: "sys-apps"
@@ -796,8 +810,8 @@ packages:
     version: "4.9"
     description: "NTP client and server"
     upstream_commit: "8df4f1263e206585e6c4e61352d042c2dd12916a"
-    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf"]
-    runtime_dependencies: []
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/libcap"]
+    runtime_dependencies: ["sys-libs/libcap"]
   - category: "sys-apps"
     name: "coreutils"
     version: "9.13"
@@ -975,11 +989,11 @@ packages:
     runtime_dependencies: ["sys-apps/hwdata", "sys-apps/pciutils", "sys-apps/usbutils"]
   - category: "sys-apps"
     name: "man-db"
-    version: "2.9.4"
+    version: "2.13.3"
     description: "Manual page viewer and indexer"
-    upstream_commit: "33fe5d77bd9908e3daf9fc868540ea24bca0b318"
-    build_dependencies: ["dev-libs/libpipeline", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/zlib"]
-    runtime_dependencies: ["dev-libs/libpipeline", "sys-libs/zlib"]
+    upstream_commit: "74f9ff6116b4855ae4d2bc446ac3449e890f35dc"
+    build_dependencies: ["dev-libs/libpipeline", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/gdbm", "sys-libs/zlib"]
+    runtime_dependencies: ["dev-libs/libpipeline", "sys-libs/gdbm", "sys-libs/zlib"]
   - category: "sys-apps"
     name: "man-pages"
     version: "6.21.1"
@@ -1041,8 +1055,8 @@ packages:
     version: "5.0.4"
     description: "Full-screen terminal multiplexer"
     upstream_commit: "6a527d104aba9d379f9f8eaef5b649eb77533364"
-    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/ncurses"]
-    runtime_dependencies: ["sys-libs/ncurses"]
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/libxcrypt", "sys-libs/ncurses", "sys-libs/pam"]
+    runtime_dependencies: ["sys-libs/libxcrypt", "sys-libs/ncurses", "sys-libs/pam"]
   - category: "sys-apps"
     name: "seatd"
     version: "0.9.3"
@@ -1293,8 +1307,8 @@ packages:
     version: "2.8.9"
     description: "Disk encryption setup tools"
     upstream_commit: "25d1fb4892b0390dba18a044342a8f4b18f03068"
-    build_dependencies: ["dev-libs/json-c", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/openssl", "sys-libs/popt"]
-    runtime_dependencies: ["dev-libs/json-c", "sys-libs/openssl", "sys-libs/popt"]
+    build_dependencies: ["dev-libs/json-c", "sys-apps/util-linux", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-fs/lvm2", "sys-libs/libuuid", "sys-libs/openssl", "sys-libs/popt"]
+    runtime_dependencies: ["dev-libs/json-c", "sys-apps/util-linux", "sys-fs/lvm2", "sys-libs/libuuid", "sys-libs/openssl", "sys-libs/popt"]
   - category: "sys-fs"
     name: "lvm2"
     version: "2.03.44"
@@ -1314,8 +1328,8 @@ packages:
     version: "7.3.0"
     description: "XFS filesystem utilities"
     upstream_commit: "e02d0a8efd81d454481641c9bd5680b5febb1261"
-    build_dependencies: ["sys-apps/util-linux", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/zlib"]
-    runtime_dependencies: ["sys-apps/util-linux", "sys-libs/zlib"]
+    build_dependencies: ["dev-libs/inih", "dev-libs/liburcu", "sys-apps/util-linux", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-fs/lvm2", "sys-libs/libuuid", "sys-libs/zlib"]
+    runtime_dependencies: ["dev-libs/inih", "dev-libs/liburcu", "sys-apps/util-linux", "sys-fs/lvm2", "sys-libs/libuuid", "sys-libs/zlib"]
   - category: "sys-kernel"
     name: "linux"
     version: "7.4"
@@ -1538,8 +1552,8 @@ packages:
     version: "3.5.3"
     description: "Interactive process viewer"
     upstream_commit: "20882b8ef8271fb49ea0eb74bbfd484e9b0a11d8"
-    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/ncurses"]
-    runtime_dependencies: ["sys-libs/ncurses"]
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/libcap", "sys-libs/ncurses"]
+    runtime_dependencies: ["sys-libs/libcap", "sys-libs/ncurses"]
   - category: "sys-process"
     name: "iotop"
     version: "1.33"
@@ -1559,15 +1573,15 @@ packages:
     version: "7.4"
     description: "Trace system calls and signals"
     upstream_commit: "e942109cae632b6300a768e538ff12661eff4239"
-    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf"]
-    runtime_dependencies: []
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/ncurses"]
+    runtime_dependencies: ["sys-libs/ncurses"]
   - category: "sys-process"
     name: "sysstat"
     version: "12.8.1"
     description: "System performance reporting tools"
     upstream_commit: "a0929c04249a015a924399e87a3fd06045d81846"
-    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf"]
-    runtime_dependencies: []
+    build_dependencies: ["sys-apps/lm-sensors", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf"]
+    runtime_dependencies: ["sys-apps/lm-sensors"]
   - category: "x11-apps"
     name: "xkbcomp"
     version: "1.5.0"
