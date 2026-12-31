@@ -26,8 +26,8 @@ packages:
     version: "3.22.0"
     description: "Log file rotation utility"
     upstream_commit: "41efb71b765b08e53e2c411e0a2897d30f44eefc"
-    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/popt"]
-    runtime_dependencies: ["sys-libs/popt"]
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/acl", "sys-libs/popt"]
+    runtime_dependencies: ["sys-libs/acl", "sys-libs/popt"]
   - category: "app-admin"
     name: "sysklogd"
     version: "2.8.0"
@@ -341,8 +341,8 @@ packages:
     version: "2.98.0"
     description: "Distributed version control system"
     upstream_commit: "dec13ab65fd1479d0d70a320aeac692fd289dcf2"
-    build_dependencies: ["dev-lang/perl", "net-misc/curl", "sys-apps/bash", "sys-devel/gcc", "sys-devel/make", "sys-libs/zlib"]
-    runtime_dependencies: ["dev-lang/perl", "net-misc/curl", "sys-apps/bash", "sys-apps/coreutils", "sys-apps/grep", "sys-apps/sed", "sys-libs/zlib"]
+    build_dependencies: ["dev-lang/perl", "net-misc/curl", "sys-apps/bash", "sys-devel/gcc", "sys-devel/make", "sys-libs/openssl", "sys-libs/zlib"]
+    runtime_dependencies: ["dev-lang/perl", "net-misc/curl", "sys-apps/bash", "sys-apps/coreutils", "sys-apps/grep", "sys-apps/sed", "sys-libs/openssl", "sys-libs/zlib"]
   - category: "gui-apps"
     name: "grim"
     version: "1.4.0"
@@ -355,22 +355,22 @@ packages:
     version: "0.1.8"
     description: "Idle daemon for Hyprland"
     upstream_commit: "e5c01af0842bd66617f7004568df9406111d6e80"
-    build_dependencies: ["dev-libs/sdbus-c++", "gui-libs/hyprland-protocols", "gui-libs/hyprlang", "gui-libs/hyprutils", "gui-libs/hyprwayland-scanner", "gui-libs/wayland", "gui-libs/wayland-protocols", "sys-devel/cmake", "sys-devel/gcc", "sys-devel/ninja"]
-    runtime_dependencies: ["dev-libs/sdbus-c++", "gui-libs/hyprland-protocols", "gui-libs/hyprlang", "gui-libs/hyprutils", "gui-libs/wayland"]
+    build_dependencies: ["dev-libs/sdbus-c++", "gui-libs/hyprland-protocols", "gui-libs/hyprlang", "gui-libs/hyprutils", "gui-libs/hyprwayland-scanner", "gui-libs/wayland", "gui-libs/wayland-protocols", "sys-apps/elogind", "sys-devel/cmake", "sys-devel/gcc", "sys-devel/ninja"]
+    runtime_dependencies: ["dev-libs/sdbus-c++", "gui-libs/hyprland-protocols", "gui-libs/hyprlang", "gui-libs/hyprutils", "gui-libs/wayland", "sys-apps/elogind"]
   - category: "gui-apps"
     name: "hyprlock"
     version: "0.9.8"
     description: "GPU-accelerated screen locker for Hyprland"
     upstream_commit: "67fcb792c0ba89ded31d3b0685e4a5723cb7046f"
-    build_dependencies: ["dev-libs/sdbus-c++", "gui-libs/hyprgraphics", "gui-libs/hyprlang", "gui-libs/hyprutils", "gui-libs/hyprwayland-scanner", "gui-libs/wayland", "gui-libs/wayland-protocols", "media-libs/cairo", "media-libs/mesa", "media-libs/pango", "sys-devel/cmake", "sys-devel/gcc", "sys-devel/ninja", "sys-libs/libdrm", "sys-libs/pam", "x11-libs/libxkbcommon"]
-    runtime_dependencies: ["dev-libs/sdbus-c++", "gui-libs/hyprgraphics", "gui-libs/hyprlang", "gui-libs/hyprutils", "gui-libs/wayland", "media-libs/cairo", "media-libs/mesa", "media-libs/pango", "sys-libs/libdrm", "sys-libs/pam", "x11-libs/libxkbcommon"]
+    build_dependencies: ["dev-libs/glib", "dev-libs/sdbus-c++", "gui-libs/hyprgraphics", "gui-libs/hyprlang", "gui-libs/hyprutils", "gui-libs/hyprwayland-scanner", "gui-libs/wayland", "gui-libs/wayland-protocols", "media-libs/cairo", "media-libs/harfbuzz", "media-libs/mesa", "media-libs/pango", "sys-apps/elogind", "sys-devel/cmake", "sys-devel/gcc", "sys-devel/ninja", "sys-libs/libdrm", "sys-libs/pam", "x11-libs/libxkbcommon"]
+    runtime_dependencies: ["dev-libs/glib", "dev-libs/sdbus-c++", "gui-libs/hyprgraphics", "gui-libs/hyprlang", "gui-libs/hyprutils", "gui-libs/wayland", "media-libs/cairo", "media-libs/harfbuzz", "media-libs/mesa", "media-libs/pango", "sys-apps/elogind", "sys-libs/libdrm", "sys-libs/pam", "x11-libs/libxkbcommon"]
   - category: "gui-apps"
     name: "hyprpicker"
     version: "0.4.8"
     description: "Color picker for Wayland compositors"
     upstream_commit: "838147963f8c2a22b60a455b2ccc02b5aa4a7b98"
-    build_dependencies: ["gui-libs/hyprutils", "gui-libs/hyprwayland-scanner", "gui-libs/wayland", "gui-libs/wayland-protocols", "media-libs/cairo", "media-libs/libjpeg-turbo", "media-libs/pango", "sys-devel/cmake", "sys-devel/gcc", "sys-devel/ninja", "x11-libs/libxkbcommon"]
-    runtime_dependencies: ["gui-libs/hyprutils", "gui-libs/wayland", "media-libs/cairo", "media-libs/libjpeg-turbo", "media-libs/pango", "x11-libs/libxkbcommon"]
+    build_dependencies: ["dev-libs/glib", "gui-libs/hyprutils", "gui-libs/hyprwayland-scanner", "gui-libs/wayland", "gui-libs/wayland-protocols", "media-libs/cairo", "media-libs/harfbuzz", "media-libs/libjpeg-turbo", "media-libs/pango", "sys-devel/cmake", "sys-devel/gcc", "sys-devel/ninja", "x11-libs/libxkbcommon"]
+    runtime_dependencies: ["dev-libs/glib", "gui-libs/hyprutils", "gui-libs/wayland", "media-libs/cairo", "media-libs/harfbuzz", "media-libs/libjpeg-turbo", "media-libs/pango", "x11-libs/libxkbcommon"]
   - category: "gui-apps"
     name: "mako"
     version: "1.11.0"
@@ -390,8 +390,8 @@ packages:
     version: "1.2.2"
     description: "Wallpaper utility for Wayland compositors"
     upstream_commit: "a59ea3dbe543b44177ad1b5bdb4afa1c5be9b9d2"
-    build_dependencies: ["gui-libs/wayland", "gui-libs/wayland-protocols", "media-libs/cairo", "media-libs/gdk-pixbuf", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf"]
-    runtime_dependencies: ["gui-libs/wayland", "media-libs/cairo", "media-libs/gdk-pixbuf"]
+    build_dependencies: ["dev-libs/glib", "gui-libs/wayland", "gui-libs/wayland-protocols", "media-libs/cairo", "media-libs/gdk-pixbuf", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf"]
+    runtime_dependencies: ["dev-libs/glib", "gui-libs/wayland", "media-libs/cairo", "media-libs/gdk-pixbuf"]
   - category: "gui-apps"
     name: "swayidle"
     version: "1.9.1"
@@ -404,15 +404,15 @@ packages:
     version: "1.8.6"
     description: "Screen locking utility for Wayland compositors"
     upstream_commit: "44b82de635c3bc66b0093abd1cf8cc1c8b1b9c0f"
-    build_dependencies: ["gui-libs/wayland", "gui-libs/wayland-protocols", "media-libs/cairo", "media-libs/gdk-pixbuf", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/pam", "x11-libs/libxkbcommon"]
-    runtime_dependencies: ["gui-libs/wayland", "media-libs/cairo", "media-libs/gdk-pixbuf", "sys-libs/pam", "x11-libs/libxkbcommon"]
+    build_dependencies: ["dev-libs/glib", "gui-libs/wayland", "gui-libs/wayland-protocols", "media-libs/cairo", "media-libs/gdk-pixbuf", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/pam", "x11-libs/libxkbcommon"]
+    runtime_dependencies: ["dev-libs/glib", "gui-libs/wayland", "media-libs/cairo", "media-libs/gdk-pixbuf", "sys-libs/pam", "x11-libs/libxkbcommon"]
   - category: "gui-apps"
     name: "waybar"
     version: "0.16.0"
     description: "Highly customizable Wayland layer bar"
     upstream_commit: "1b6b8026a20a1c12a0a97c3c017631c0324b9991"
-    build_dependencies: ["dev-libs/fmt", "dev-libs/jsoncpp", "dev-libs/libevdev", "dev-libs/libinput", "dev-libs/libnl", "dev-libs/libsigc++", "dev-libs/spdlog", "gui-libs/gtk-layer-shell", "gui-libs/gtkmm", "gui-libs/wayland", "gui-libs/wayland-protocols", "media-sound/pipewire", "media-sound/playerctl", "sys-apps/eudev", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "x11-libs/libxkbcommon"]
-    runtime_dependencies: ["dev-libs/fmt", "dev-libs/jsoncpp", "dev-libs/libevdev", "dev-libs/libinput", "dev-libs/libnl", "dev-libs/libsigc++", "dev-libs/spdlog", "gui-libs/gtk-layer-shell", "gui-libs/gtkmm", "gui-libs/wayland", "media-sound/pipewire", "media-sound/playerctl", "sys-apps/eudev", "x11-libs/libxkbcommon"]
+    build_dependencies: ["dev-libs/atkmm", "dev-libs/cairomm", "dev-libs/fmt", "dev-libs/glib", "dev-libs/jsoncpp", "dev-libs/libevdev", "dev-libs/libinput", "dev-libs/libnl", "dev-libs/libsigc++", "dev-libs/pangomm", "dev-libs/spdlog", "gui-libs/gtk-layer-shell", "gui-libs/gtk3", "gui-libs/gtkmm", "gui-libs/wayland", "gui-libs/wayland-protocols", "media-libs/cairo", "media-libs/pango", "media-sound/pipewire", "media-sound/playerctl", "sys-apps/eudev", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "x11-libs/libxkbcommon"]
+    runtime_dependencies: ["dev-libs/atkmm", "dev-libs/cairomm", "dev-libs/fmt", "dev-libs/glib", "dev-libs/jsoncpp", "dev-libs/libevdev", "dev-libs/libinput", "dev-libs/libnl", "dev-libs/libsigc++", "dev-libs/pangomm", "dev-libs/spdlog", "gui-libs/gtk-layer-shell", "gui-libs/gtk3", "gui-libs/gtkmm", "gui-libs/wayland", "media-libs/cairo", "media-libs/pango", "media-sound/pipewire", "media-sound/playerctl", "sys-apps/eudev", "x11-libs/libxkbcommon"]
   - category: "gui-apps"
     name: "wl-clipboard"
     version: "2.3.0"
@@ -425,15 +425,15 @@ packages:
     version: "1.2.2"
     description: "Wayland logout menu"
     upstream_commit: "2db390f3bb1f57e73b3172a7c24f4c1fe35c0c96"
-    build_dependencies: ["gui-libs/gtk-layer-shell", "gui-libs/gtk3", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf"]
-    runtime_dependencies: ["gui-libs/gtk-layer-shell", "gui-libs/gtk3"]
+    build_dependencies: ["dev-libs/glib", "gui-libs/gtk-layer-shell", "gui-libs/gtk3", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf"]
+    runtime_dependencies: ["dev-libs/glib", "gui-libs/gtk-layer-shell", "gui-libs/gtk3"]
   - category: "gui-apps"
     name: "wofi"
     version: "1.4.1"
     description: "Wayland launcher for running commands and applications"
     upstream_commit: "fa72a9e6b9dcfad8f237d4990f48349ae0f99cf7"
-    build_dependencies: ["dev-libs/glib", "gui-libs/gtk3", "gui-libs/wayland", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf"]
-    runtime_dependencies: ["dev-libs/glib", "gui-libs/gtk3", "gui-libs/wayland"]
+    build_dependencies: ["dev-libs/glib", "gui-libs/gtk3", "gui-libs/wayland", "media-libs/cairo", "media-libs/gdk-pixbuf", "media-libs/pango", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf"]
+    runtime_dependencies: ["dev-libs/glib", "gui-libs/gtk3", "gui-libs/wayland", "media-libs/cairo", "media-libs/gdk-pixbuf", "media-libs/pango"]
   - category: "gui-libs"
     name: "aquamarine"
     version: "0.16.0"
@@ -516,15 +516,15 @@ packages:
     version: "0.3.1"
     description: "Wire protocol library for the Hypr ecosystem"
     upstream_commit: "3e6865ce5fd9237b58f5b2ce5de18814df3baff5"
-    build_dependencies: ["gui-libs/hyprutils", "sys-devel/cmake", "sys-devel/gcc", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/libffi"]
-    runtime_dependencies: ["gui-libs/hyprutils", "sys-libs/libffi"]
+    build_dependencies: ["dev-libs/pugixml", "gui-libs/hyprutils", "sys-devel/cmake", "sys-devel/gcc", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/libffi"]
+    runtime_dependencies: ["dev-libs/pugixml", "gui-libs/hyprutils", "sys-libs/libffi"]
   - category: "gui-libs"
     name: "wayland"
     version: "1.26.0"
     description: "Wayland client and server libraries"
     upstream_commit: "87cc8a8728a923fc57938faa81ba0e74f34ecdc7"
-    build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-libs/libffi"]
-    runtime_dependencies: ["sys-libs/libffi"]
+    build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-libs/expat", "sys-libs/libffi"]
+    runtime_dependencies: ["sys-libs/expat", "sys-libs/libffi"]
   - category: "gui-libs"
     name: "wayland-protocols"
     version: "1.50"
@@ -551,15 +551,15 @@ packages:
     version: "0.57.2"
     description: "Dynamic tiling Wayland compositor"
     upstream_commit: "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947"
-    build_dependencies: ["dev-lang/lua55", "dev-lang/python", "dev-libs/glaze", "dev-libs/glib", "dev-libs/glslang", "dev-libs/libei", "dev-libs/libinput", "dev-libs/muparser", "dev-libs/re2", "gui-libs/aquamarine", "gui-libs/hyprcursor", "gui-libs/hyprgraphics", "gui-libs/hyprland-protocols", "gui-libs/hyprlang", "gui-libs/hyprutils", "gui-libs/hyprwayland-scanner", "gui-libs/hyprwire", "gui-libs/wayland", "gui-libs/wayland-protocols", "media-libs/cairo", "media-libs/lcms2", "media-libs/mesa", "media-libs/pango", "sys-devel/cmake", "sys-devel/gcc", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/libdrm", "sys-libs/libuuid", "x11-libs/libXcursor", "x11-libs/libxkbcommon", "x11-libs/pixman"]
-    runtime_dependencies: ["dev-lang/lua55", "dev-libs/glaze", "dev-libs/glib", "dev-libs/glslang", "dev-libs/libei", "dev-libs/libinput", "dev-libs/muparser", "dev-libs/re2", "gui-libs/aquamarine", "gui-libs/hyprcursor", "gui-libs/hyprgraphics", "gui-libs/hyprland-protocols", "gui-libs/hyprlang", "gui-libs/hyprutils", "gui-libs/hyprwire", "gui-libs/wayland", "gui-libs/wayland-protocols", "media-libs/cairo", "media-libs/lcms2", "media-libs/mesa", "media-libs/pango", "sys-libs/libdrm", "sys-libs/libuuid", "x11-libs/libXcursor", "x11-libs/libxkbcommon", "x11-libs/pixman"]
+    build_dependencies: ["dev-lang/lua55", "dev-lang/python", "dev-libs/glaze", "dev-libs/glib", "dev-libs/glslang", "dev-libs/libei", "dev-libs/libinput", "dev-libs/muparser", "dev-libs/re2", "gui-libs/aquamarine", "gui-libs/hyprcursor", "gui-libs/hyprgraphics", "gui-libs/hyprland-protocols", "gui-libs/hyprlang", "gui-libs/hyprutils", "gui-libs/hyprwayland-scanner", "gui-libs/hyprwire", "gui-libs/wayland", "gui-libs/wayland-protocols", "media-libs/cairo", "media-libs/harfbuzz", "media-libs/lcms2", "media-libs/mesa", "media-libs/pango", "sys-devel/cmake", "sys-devel/gcc", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/libdrm", "sys-libs/libuuid", "sys-libs/readline", "x11-libs/libXcursor", "x11-libs/libxkbcommon", "x11-libs/pixman"]
+    runtime_dependencies: ["dev-lang/lua55", "dev-libs/glaze", "dev-libs/glib", "dev-libs/glslang", "dev-libs/libei", "dev-libs/libinput", "dev-libs/muparser", "dev-libs/re2", "gui-libs/aquamarine", "gui-libs/hyprcursor", "gui-libs/hyprgraphics", "gui-libs/hyprland-protocols", "gui-libs/hyprlang", "gui-libs/hyprutils", "gui-libs/hyprwire", "gui-libs/wayland", "gui-libs/wayland-protocols", "media-libs/cairo", "media-libs/harfbuzz", "media-libs/lcms2", "media-libs/mesa", "media-libs/pango", "sys-libs/libdrm", "sys-libs/libuuid", "sys-libs/readline", "x11-libs/libXcursor", "x11-libs/libxkbcommon", "x11-libs/pixman"]
   - category: "gui-wm"
     name: "sway"
     version: "1.12"
     description: "i3-compatible Wayland compositor"
     upstream_commit: "88869399f421d9180dd8b6ed0b5a1f4a3585d252"
-    build_dependencies: ["dev-libs/json-c", "dev-libs/libevdev", "dev-libs/libinput", "dev-libs/pcre2", "gui-libs/wayland", "gui-libs/wayland-protocols", "gui-libs/wlroots", "media-libs/cairo", "media-libs/gdk-pixbuf", "media-libs/pango", "sys-apps/eudev", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/libdrm", "x11-libs/libxkbcommon", "x11-libs/pixman"]
-    runtime_dependencies: ["dev-libs/json-c", "dev-libs/libevdev", "dev-libs/libinput", "dev-libs/pcre2", "gui-libs/wayland", "gui-libs/wlroots", "media-libs/cairo", "media-libs/gdk-pixbuf", "media-libs/pango", "sys-apps/eudev", "sys-libs/libdrm", "x11-libs/libxkbcommon", "x11-libs/pixman"]
+    build_dependencies: ["dev-libs/glib", "dev-libs/json-c", "dev-libs/libevdev", "dev-libs/libinput", "dev-libs/pcre2", "gui-libs/wayland", "gui-libs/wayland-protocols", "gui-libs/wlroots", "media-libs/cairo", "media-libs/gdk-pixbuf", "media-libs/pango", "sys-apps/eudev", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/libdrm", "x11-libs/libxkbcommon", "x11-libs/pixman"]
+    runtime_dependencies: ["dev-libs/glib", "dev-libs/json-c", "dev-libs/libevdev", "dev-libs/libinput", "dev-libs/pcre2", "gui-libs/wayland", "gui-libs/wlroots", "media-libs/cairo", "media-libs/gdk-pixbuf", "media-libs/pango", "sys-apps/eudev", "sys-libs/libdrm", "x11-libs/libxkbcommon", "x11-libs/pixman"]
   - category: "media-fonts"
     name: "jetbrains-mono"
     version: "2.304"
@@ -621,8 +621,8 @@ packages:
     version: "2.12"
     description: "Color management library"
     upstream_commit: "924a020d09bfe468c665467caf24aadeb41ff77c"
-    build_dependencies: ["sys-devel/gcc", "sys-devel/make"]
-    runtime_dependencies: []
+    build_dependencies: ["media-libs/libjpeg-turbo", "sys-devel/gcc", "sys-devel/make"]
+    runtime_dependencies: ["media-libs/libjpeg-turbo"]
   - category: "media-libs"
     name: "libjpeg-turbo"
     version: "3.2.2"
@@ -642,8 +642,8 @@ packages:
     version: "1.6.0"
     description: "WebP image codec library"
     upstream_commit: "4fa21912338357f89e4fd51cf2368325b59e9bd9"
-    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf"]
-    runtime_dependencies: []
+    build_dependencies: ["media-libs/libjpeg-turbo", "media-libs/libpng", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf"]
+    runtime_dependencies: ["media-libs/libjpeg-turbo", "media-libs/libpng"]
   - category: "media-libs"
     name: "mesa"
     version: "26.3.3"
@@ -670,8 +670,8 @@ packages:
     version: "1.6.12"
     description: "Low-latency audio and video server"
     upstream_commit: "d3069f761fe7d6e54980d55d59de22ce8cdf6bb4"
-    build_dependencies: ["dev-lang/python", "media-sound/alsa-lib", "sys-apps/dbus", "sys-apps/eudev", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/readline"]
-    runtime_dependencies: ["media-sound/alsa-lib", "sys-apps/dbus", "sys-apps/eudev", "sys-libs/readline"]
+    build_dependencies: ["dev-lang/python", "media-sound/alsa-lib", "sys-apps/dbus", "sys-apps/eudev", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/ncurses", "sys-libs/readline"]
+    runtime_dependencies: ["media-sound/alsa-lib", "sys-apps/dbus", "sys-apps/eudev", "sys-libs/ncurses", "sys-libs/readline"]
   - category: "media-sound"
     name: "playerctl"
     version: "2.4.1"
@@ -726,8 +726,8 @@ packages:
     version: "2.8"
     description: "GNU network utilities including ping and hostname"
     upstream_commit: "0502102477fc33eb0fd5f13011aaddda19a56e01"
-    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf"]
-    runtime_dependencies: []
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/readline"]
+    runtime_dependencies: ["sys-libs/readline"]
   - category: "net-misc"
     name: "iperf3"
     version: "3.22.2"
@@ -747,8 +747,8 @@ packages:
     version: "1.24.5"
     description: "Network file downloader"
     upstream_commit: "dad28423c622b66994e871ea6bd17e8124a63962"
-    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/openssl", "sys-libs/zlib"]
-    runtime_dependencies: ["sys-libs/openssl", "sys-libs/zlib"]
+    build_dependencies: ["dev-libs/pcre2", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/libuuid", "sys-libs/openssl", "sys-libs/zlib"]
+    runtime_dependencies: ["dev-libs/pcre2", "sys-libs/libuuid", "sys-libs/openssl", "sys-libs/zlib"]
   - category: "net-wireless"
     name: "iw"
     version: "6.17"
@@ -824,8 +824,8 @@ packages:
     version: "10.5.3"
     description: "DHCP and IPv4/IPv6 network configuration client"
     upstream_commit: "3d62ba74108e0c84d54c3c7b2b7d34ef7c86d321"
-    build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc"]
-    runtime_dependencies: ["sys-libs/glibc"]
+    build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc", "sys-libs/openssl"]
+    runtime_dependencies: ["sys-libs/glibc", "sys-libs/openssl"]
   - category: "sys-apps"
     name: "diffutils"
     version: "3.12"
@@ -860,7 +860,7 @@ packages:
     description: "Ext2, ext3, and ext4 filesystem utilities"
     upstream_commit: "7ee1d505ef3b37831215f490411f346fe57e9053"
     build_dependencies: ["sys-apps/util-linux", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/glibc", "sys-libs/libuuid"]
-    runtime_dependencies: ["sys-libs/glibc", "sys-libs/libuuid"]
+    runtime_dependencies: ["sys-apps/util-linux", "sys-libs/glibc", "sys-libs/libuuid"]
   - category: "sys-apps"
     name: "elogind"
     version: "257.16"
@@ -894,15 +894,15 @@ packages:
     version: "5.4.2"
     description: "GNU awk pattern scanning language"
     upstream_commit: "fbf218a5c15705b108d38a78804f2fe52175e6c7"
-    build_dependencies: ["sys-apps/bash", "sys-devel/gcc", "sys-devel/make", "sys-devel/patch", "sys-libs/glibc"]
-    runtime_dependencies: ["sys-libs/glibc"]
+    build_dependencies: ["sys-apps/bash", "sys-devel/gcc", "sys-devel/make", "sys-devel/patch", "sys-libs/glibc", "sys-libs/readline"]
+    runtime_dependencies: ["sys-libs/glibc", "sys-libs/readline"]
   - category: "sys-apps"
     name: "gptfdisk"
     version: "1.0.11"
     description: "GPT partition table editors gdisk, sgdisk, cgdisk, and fixparts"
     upstream_commit: "e32052d3d62852008691d04aece64f4ac830a579"
     build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc", "sys-libs/libuuid", "sys-libs/ncurses", "sys-libs/popt"]
-    runtime_dependencies: ["sys-libs/glibc", "sys-libs/libstdc++", "sys-libs/libuuid", "sys-libs/ncurses", "sys-libs/popt"]
+    runtime_dependencies: ["sys-devel/gcc", "sys-libs/glibc", "sys-libs/libuuid", "sys-libs/ncurses", "sys-libs/popt"]
   - category: "sys-apps"
     name: "grep"
     version: "3.12"
@@ -1013,8 +1013,8 @@ packages:
     version: "3.15.0"
     description: "PCI bus identification and configuration tools"
     upstream_commit: "b424ac8b498317965bfd3ab33ae21b158a7f1dd2"
-    build_dependencies: ["sys-devel/gcc", "sys-devel/make"]
-    runtime_dependencies: []
+    build_dependencies: ["sys-apps/eudev", "sys-apps/kmod", "sys-devel/gcc", "sys-devel/make"]
+    runtime_dependencies: ["sys-apps/eudev", "sys-apps/kmod"]
   - category: "sys-apps"
     name: "procps"
     version: "4.0.8"
@@ -1027,15 +1027,15 @@ packages:
     version: "23.7"
     description: "Small utilities that use /proc"
     upstream_commit: "9091d6dbcce3d8fb87adf9249a2eb346d25a562c"
-    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf"]
-    runtime_dependencies: []
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/ncurses"]
+    runtime_dependencies: ["sys-libs/ncurses"]
   - category: "sys-apps"
     name: "rsync"
     version: "3.5.3"
     description: "Fast incremental file transfer tool"
     upstream_commit: "d22a46ce176ad9663ebdcf241654a126694c12e9"
-    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf"]
-    runtime_dependencies: []
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/acl", "sys-libs/openssl", "sys-libs/popt", "sys-libs/zstd"]
+    runtime_dependencies: ["sys-libs/acl", "sys-libs/openssl", "sys-libs/popt", "sys-libs/zstd"]
   - category: "sys-apps"
     name: "screen"
     version: "5.0.4"
@@ -1055,15 +1055,15 @@ packages:
     version: "4.10"
     description: "GNU stream editor"
     upstream_commit: "89b7a2224d4faa9d8baf76094b1232ad1477ef3e"
-    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/bison", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/pkgconf", "sys-devel/texinfo", "sys-libs/glibc"]
-    runtime_dependencies: ["sys-libs/glibc"]
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/bison", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/pkgconf", "sys-devel/texinfo", "sys-libs/acl", "sys-libs/attr", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/acl", "sys-libs/attr", "sys-libs/glibc"]
   - category: "sys-apps"
     name: "shadow"
     version: "4.11.1"
     description: "Account and password management utilities"
     upstream_commit: "eccf1c569c7ac3b9e3b535c91b6ed3c329e9ec8c"
-    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/m4", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/glibc", "sys-libs/libxcrypt", "sys-libs/pam"]
-    runtime_dependencies: ["sys-libs/glibc", "sys-libs/libxcrypt", "sys-libs/pam"]
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/m4", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/acl", "sys-libs/attr", "sys-libs/glibc", "sys-libs/libxcrypt", "sys-libs/pam"]
+    runtime_dependencies: ["sys-libs/acl", "sys-libs/attr", "sys-libs/glibc", "sys-libs/libxcrypt", "sys-libs/pam"]
   - category: "sys-apps"
     name: "smartmontools"
     version: "7.5"
@@ -1076,8 +1076,8 @@ packages:
     version: "1.9.17p2"
     description: "Run commands as another user with sudo"
     upstream_commit: "d1b48c651cec19fe37d1f0d3299d2283fb0f88e4"
-    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/pam"]
-    runtime_dependencies: ["sys-libs/pam"]
+    build_dependencies: ["sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/pam", "sys-libs/zlib"]
+    runtime_dependencies: ["sys-libs/pam", "sys-libs/zlib"]
   - category: "sys-apps"
     name: "tar"
     version: "1.35"
@@ -1097,15 +1097,15 @@ packages:
     version: "020"
     description: "USB device utilities"
     upstream_commit: "ed4a892fecd9991e71cfd92a2205336f8c02a73a"
-    build_dependencies: ["dev-libs/libusb", "sys-apps/hwdata", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf"]
-    runtime_dependencies: ["dev-libs/libusb", "sys-apps/hwdata"]
+    build_dependencies: ["dev-libs/libusb", "sys-apps/eudev", "sys-apps/hwdata", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf"]
+    runtime_dependencies: ["dev-libs/libusb", "sys-apps/eudev", "sys-apps/hwdata"]
   - category: "sys-apps"
     name: "util-linux"
     version: "2.42.4"
     description: "System administration utilities from util-linux"
     upstream_commit: "d76cbf8f13e65ff657344f7f6a90042cf755ba59"
-    build_dependencies: ["dev-lang/python", "sys-devel/binutils", "sys-devel/bison", "sys-devel/flex", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/glibc", "sys-libs/ncurses", "sys-libs/readline", "sys-libs/zlib"]
-    runtime_dependencies: ["sys-libs/glibc", "sys-libs/libuuid", "sys-libs/ncurses", "sys-libs/readline", "sys-libs/zlib"]
+    build_dependencies: ["dev-lang/python", "sys-apps/file", "sys-devel/binutils", "sys-devel/bison", "sys-devel/flex", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/glibc", "sys-libs/libxcrypt", "sys-libs/ncurses", "sys-libs/pam", "sys-libs/readline", "sys-libs/zlib"]
+    runtime_dependencies: ["sys-apps/file", "sys-libs/glibc", "sys-libs/libuuid", "sys-libs/libxcrypt", "sys-libs/ncurses", "sys-libs/pam", "sys-libs/readline", "sys-libs/zlib"]
   - category: "sys-apps"
     name: "which"
     version: "2.26"
@@ -1181,8 +1181,8 @@ packages:
     version: "4.5.2"
     description: "Cross-platform make system"
     upstream_commit: "0bca5ed0ddac81c0201c8ff9979e495cf16c7ca0"
-    build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc"]
-    runtime_dependencies: ["sys-libs/glibc", "sys-libs/libstdc++"]
+    build_dependencies: ["sys-devel/binutils", "sys-devel/gcc", "sys-devel/make", "sys-libs/glibc", "sys-libs/openssl"]
+    runtime_dependencies: ["sys-devel/gcc", "sys-libs/glibc", "sys-libs/openssl"]
   - category: "sys-devel"
     name: "flex"
     version: "2.7.9"
@@ -1209,7 +1209,14 @@ packages:
     version: "0.26"
     description: "GNU internationalization utilities"
     upstream_commit: "d16c3c8f0554be9a6983bb14fae4987340f8f4c6"
-    build_dependencies: ["dev-lang/perl", "sys-apps/bash", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/bison", "sys-devel/flex", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/texinfo", "sys-libs/glibc"]
+    build_dependencies: ["dev-lang/perl", "sys-apps/bash", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/bison", "sys-devel/flex", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-devel/texinfo", "sys-libs/acl", "sys-libs/attr", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/acl", "sys-libs/attr", "sys-libs/glibc"]
+  - category: "sys-devel"
+    name: "gperf"
+    version: "3.3"
+    description: "GNU perfect hash function generator"
+    upstream_commit: "d2aeec9b9c1fd04dbf747afe4ada8e772d315ccd"
+    build_dependencies: ["dev-vcs/git", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/binutils", "sys-devel/gcc", "sys-devel/m4", "sys-devel/make", "sys-libs/glibc"]
     runtime_dependencies: ["sys-libs/glibc"]
   - category: "sys-devel"
     name: "libtool"
@@ -1224,7 +1231,7 @@ packages:
     description: "LLVM compiler infrastructure with Clang and LLD"
     upstream_commit: "8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3"
     build_dependencies: ["dev-lang/python", "sys-devel/binutils", "sys-devel/cmake", "sys-devel/gcc", "sys-devel/ninja", "sys-libs/glibc"]
-    runtime_dependencies: ["sys-libs/glibc", "sys-libs/libstdc++"]
+    runtime_dependencies: ["sys-devel/gcc", "sys-libs/glibc"]
   - category: "sys-devel"
     name: "m4"
     version: "1.4.20"
@@ -1252,14 +1259,14 @@ packages:
     description: "Small fast build system"
     upstream_commit: "3441b633c2fe2c494e958780ba0f4227b1327634"
     build_dependencies: ["dev-lang/python", "sys-devel/gcc", "sys-libs/glibc"]
-    runtime_dependencies: ["sys-libs/glibc", "sys-libs/libstdc++"]
+    runtime_dependencies: ["sys-devel/gcc", "sys-libs/glibc"]
   - category: "sys-devel"
     name: "patch"
     version: "2.8.1"
     description: "GNU patch program"
     upstream_commit: "c2910144fe782b76222a694e59ae3d3fb94bca70"
-    build_dependencies: ["sys-apps/bash", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/make", "sys-devel/texinfo", "sys-libs/glibc"]
-    runtime_dependencies: ["sys-libs/glibc"]
+    build_dependencies: ["sys-apps/bash", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/make", "sys-devel/texinfo", "sys-libs/attr", "sys-libs/glibc"]
+    runtime_dependencies: ["sys-libs/attr", "sys-libs/glibc"]
   - category: "sys-devel"
     name: "pkgconf"
     version: "3.0.9"
@@ -1272,8 +1279,8 @@ packages:
     version: "7.3"
     description: "GNU documentation system"
     upstream_commit: "3fa5d8f7081ab2e38c5590ef852e0732a858bc3f"
-    build_dependencies: ["dev-lang/perl", "sys-apps/bash", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-libs/glibc"]
-    runtime_dependencies: ["dev-lang/perl", "sys-libs/glibc"]
+    build_dependencies: ["dev-lang/perl", "sys-apps/bash", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/libtool", "sys-devel/m4", "sys-devel/make", "sys-devel/patch", "sys-libs/glibc", "sys-libs/ncurses"]
+    runtime_dependencies: ["dev-lang/perl", "sys-libs/glibc", "sys-libs/ncurses"]
   - category: "sys-fs"
     name: "btrfs-progs"
     version: "7.3"
