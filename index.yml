@@ -1145,7 +1145,7 @@ packages:
     name: "xenz"
     version: "0.1"
     description: "Xenz package manager and system tool"
-    upstream_commit: "e847c1a8c113539e138476f8ab0560a66852ef7e"
+    upstream_commit: "b6de36af1438085eebdadd1779c65c7719e948ee"
     build_dependencies: ["sys-devel/cmake", "sys-devel/gcc", "sys-libs/libyaml"]
     runtime_dependencies: ["sys-libs/libyaml"]
   - category: "sys-apps"
