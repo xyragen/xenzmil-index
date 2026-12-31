@@ -1097,7 +1097,7 @@ packages:
     version: "020"
     description: "USB device utilities"
     upstream_commit: "ed4a892fecd9991e71cfd92a2205336f8c02a73a"
-    build_dependencies: ["dev-libs/libusb", "sys-apps/hwdata", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf"]
+    build_dependencies: ["dev-libs/libusb", "sys-apps/hwdata", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf"]
     runtime_dependencies: ["dev-libs/libusb", "sys-apps/hwdata"]
   - category: "sys-apps"
     name: "util-linux"
@@ -1279,8 +1279,8 @@ packages:
     version: "7.3"
     description: "Btrfs filesystem utilities"
     upstream_commit: "afdc3a65e33f4d42f768ad50dca20c32e5ee1496"
-    build_dependencies: ["sys-apps/util-linux", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/zlib", "sys-libs/zstd"]
-    runtime_dependencies: ["sys-apps/util-linux", "sys-libs/zlib", "sys-libs/zstd"]
+    build_dependencies: ["sys-apps/e2fsprogs", "sys-apps/eudev", "sys-apps/util-linux", "sys-devel/autoconf", "sys-devel/automake", "sys-devel/gcc", "sys-devel/gettext", "sys-devel/libtool", "sys-devel/make", "sys-devel/pkgconf", "sys-libs/libuuid", "sys-libs/zlib", "sys-libs/zstd"]
+    runtime_dependencies: ["sys-apps/e2fsprogs", "sys-apps/eudev", "sys-apps/util-linux", "sys-libs/libuuid", "sys-libs/zlib", "sys-libs/zstd"]
   - category: "sys-fs"
     name: "cryptsetup"
     version: "2.8.9"
@@ -1405,8 +1405,8 @@ packages:
     version: "2.4.134"
     description: "Userspace interface to kernel DRM services"
     upstream_commit: "e984d448b8b17aab853369e6c203e53719f46de1"
-    build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja"]
-    runtime_dependencies: []
+    build_dependencies: ["sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "x11-libs/libpciaccess"]
+    runtime_dependencies: ["x11-libs/libpciaccess"]
   - category: "sys-libs"
     name: "libffi"
     version: "3.8.3"
@@ -1573,8 +1573,8 @@ packages:
     version: "26.1.0"
     description: "X.Org X server"
     upstream_commit: "f57878217f12788daa3845ef7cd6b6676f2d755b"
-    build_dependencies: ["dev-libs/glib", "sys-apps/dbus", "sys-apps/eudev", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/libdrm", "sys-libs/openssl", "x11-apps/xkbcomp", "x11-libs/libX11", "x11-libs/libXau", "x11-libs/libXdmcp", "x11-libs/libXfixes", "x11-libs/libXfont2", "x11-libs/libfontenc", "x11-libs/libpciaccess", "x11-libs/libxcvt", "x11-libs/libxkbcommon", "x11-libs/libxkbfile", "x11-libs/libxshmfence", "x11-libs/pixman", "x11-libs/xtrans", "x11-misc/util-macros", "x11-misc/xkeyboard-config", "x11-proto/xorgproto"]
-    runtime_dependencies: ["media-libs/freetype", "sys-apps/eudev", "sys-libs/libdrm", "sys-libs/openssl", "sys-libs/zlib", "x11-apps/xkbcomp", "x11-libs/libX11", "x11-libs/libXau", "x11-libs/libXdmcp", "x11-libs/libXfixes", "x11-libs/libXfont2", "x11-libs/libfontenc", "x11-libs/libpciaccess", "x11-libs/libxcvt", "x11-libs/libxkbfile", "x11-libs/libxshmfence", "x11-libs/pixman", "x11-libs/xtrans", "x11-misc/xkeyboard-config"]
+    build_dependencies: ["dev-libs/glib", "dev-libs/libepoxy", "media-libs/mesa", "sys-apps/dbus", "sys-apps/eudev", "sys-devel/gcc", "sys-devel/meson", "sys-devel/ninja", "sys-devel/pkgconf", "sys-libs/libdrm", "sys-libs/openssl", "x11-apps/xkbcomp", "x11-libs/libX11", "x11-libs/libXau", "x11-libs/libXdmcp", "x11-libs/libXfixes", "x11-libs/libXfont2", "x11-libs/libfontenc", "x11-libs/libpciaccess", "x11-libs/libxcvt", "x11-libs/libxkbcommon", "x11-libs/libxkbfile", "x11-libs/libxshmfence", "x11-libs/pixman", "x11-libs/xtrans", "x11-misc/util-macros", "x11-misc/xkeyboard-config", "x11-proto/xorgproto"]
+    runtime_dependencies: ["dev-libs/libepoxy", "media-libs/freetype", "media-libs/mesa", "sys-apps/eudev", "sys-libs/libdrm", "sys-libs/openssl", "sys-libs/zlib", "x11-apps/xkbcomp", "x11-libs/libX11", "x11-libs/libXau", "x11-libs/libXdmcp", "x11-libs/libXfixes", "x11-libs/libXfont2", "x11-libs/libfontenc", "x11-libs/libpciaccess", "x11-libs/libxcvt", "x11-libs/libxkbfile", "x11-libs/libxshmfence", "x11-libs/pixman", "x11-libs/xtrans", "x11-misc/xkeyboard-config"]
   - category: "x11-drivers"
     name: "xf86-input-libinput"
     version: "1.5.0"
